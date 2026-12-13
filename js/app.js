@@ -67,7 +67,7 @@ function aiBlock() {
 <blockquote><p>I use AI as a study partner: to understand, check and improve my own work, not to replace it.</p></blockquote>`;
 }
 function commitsBlock(p) {
-  return `<div class="box commits">${p.commits.slice().reverse().map(([sha, d, m]) => `<div class="box-row">${I('git-commit', 'mute')}<span>${esc(m)}</span><a href="${p.url}/commit/${sha}" target="_blank" rel="noopener"><code>${sha}</code></a></div>`).join('')}</div>`;
+  return `<div class="box commits">${p.commits.slice().reverse().map(([sha, d, m]) => `<div class="box-row">${I('git-commit', 'mute')}<span>${esc(m)}</span><code>${sha}</code></div>`).join('')}</div>`;
 }
 const mdOpts = extra => ({
   img: k => ({ src: D.PHOTOS[k] ? D.PHOTOS[k].src : 'photos/' + k }),
@@ -210,10 +210,9 @@ function viewProject(name) {
   if (!p) return view404();
   return `<div class="repo-hd"><div class="ctr"><div class="nm">${I('repo')}<a href="#overview">${esc(D.PROFILE.name)}</a><span class="mute">/</span><strong><a href="#project--${p.name}">${esc(p.name)}</a></strong></div><span class="lbl">Public</span></div></div>
 <div class="ctr repo solo"><main><section class="box readme"><div class="box-hd">${I('book')}<b>README.md</b></div><div class="bd md">${M.render(p.md, mdOpts({ commits: () => commitsBlock(p) }))}</div></section></main>
-<aside class="about"><h2>About</h2><p>${esc(p.desc)}</p><a href="${p.url}" target="_blank" rel="noopener" style="display:inline-flex;gap:6px;align-items:center;font-weight:600">${I('link')}${esc(p.url.replace('https://', ''))}</a>
+<aside class="about"><h2>About</h2><p>${esc(p.desc)}</p>
 <div class="tags">${p.langs.map(l => `<span class="topic">${esc(l.toLowerCase())}</span>`).join('')}<span class="topic">portfolio</span></div>
 <ul><li>${I('pulse')}<span><b>${esc(p.status)}</b> development</span></li><li>${I('git-commit')}<span><b>${p.commits.length}</b> commits</span></li><li>${I('history')}<span>Updated ${fmt(p.updated)}</span></li></ul>
-<section><a class="btn btn-block" href="${p.url}" target="_blank" rel="noopener">${I('link-external')}View on GitHub</a></section>
 <section><h2>Languages</h2><div class="rc" style="padding:0"><div class="ft">${langs(p.langs)}</div></div></section></aside></div>`;
 }
 

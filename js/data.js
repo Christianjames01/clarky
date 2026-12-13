@@ -15,9 +15,7 @@ const PROFILE = {
     { icon: 'book', text: 'College of Engineering and Technology' }
   ],
   interests: ['Programming', 'Networking', 'Databases', 'Systems', 'Data centers', 'Software development'],
-  links: [
-    { icon: 'repo', text: 'github.com/Christianjames01/clarky', href: 'https://github.com/Christianjames01/clarky' }
-  ]
+  links: []
 };
 
 const TERM = '1st semester, AY 2026–2027';
@@ -299,7 +297,7 @@ const ACTIVITIES = [
 
 const PROJECTS = [
   { name: 'clarky', desc: 'Source code of this portfolio journal website.', langs: ['HTML', 'CSS', 'JavaScript'], status: 'Active',
-    updated: '2026-12-13', url: 'https://github.com/Christianjames01/clarky', shot: 'photos/screens/overview.png',
+    updated: '2026-12-13', shot: 'photos/screens/overview.png',
     commits: [
       ['be9a299', '2026-12-13', 'Add educational tour portfolio'],
       ['c9efe3c', '2026-12-13', 'Improve portfolio page'],
@@ -314,7 +312,7 @@ const PROJECTS = [
     ],
     md: `# clarky
 
-Source code of this portfolio journal website, hosted on GitHub.
+Source code of this portfolio journal website.
 
 ![Overview page of the portfolio journal](screens/overview.png)
 
@@ -344,7 +342,7 @@ Source code of this portfolio journal website, hosted on GitHub.
 
 ## Documentation
 
-The site is plain files: open index.html, or visit the repository. All content lives in js/data.js, so a new journal entry only needs a new object in that file.` }
+The site is plain files: open index.html in a browser. All content lives in js/data.js, so a new journal entry only needs a new object in that file.` }
 ];
 
 window.PJ = window.PJ || {};
