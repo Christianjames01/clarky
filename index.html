@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Educational tour portfolio</title>
-<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-the-tour section with company visits, a photo gallery with a full-screen viewer, a skills list, a closing reflection and a certificates gallery with zoom. Every text is editable in place, and photos and certificates can be uploaded. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
+<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery with a full-screen viewer, a skills list, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
 <meta name="description" content="Clark T. Fecundo's BSIT educational tour portfolio: visits to PLDT Vitro Inc. and Jairosoft Inc. in Davao City, November 25, 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300463c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e6f5c8'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,12 +20,8 @@ h2{font-size:clamp(30px,5vw,44px)}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
 .lab{font-size:13px;color:var(--mute);margin:0 0 6px}
-[contenteditable]{outline:none;border-radius:6px;transition:background .15s}
-body.edit [contenteditable=true]{background:light-dark(#fff6d6,#2b2a18);box-shadow:0 0 0 1px light-dark(#e8d48a,#5c5426)}
 button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 button:focus-visible,.btn:focus-visible,.btn:focus-within,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.only-edit{display:none}body.edit .only-edit{display:revert}
-input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
@@ -41,13 +37,10 @@ nav .links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav .links a{color:var(--lime);text-decoration:none;font-size:14px;white-space:nowrap;padding:6px 12px;border-radius:999px;transition:background .2s,color .2s}
 nav .links a:hover{background:#ffffff14}
 nav .links a.on{background:var(--lime);color:var(--g)}
-nav button{min-height:38px;padding:0 14px;font-size:14px;border-color:#ffffff66;flex:none}
-body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#1a0d0a}
 </style>
 <nav aria-label="Sections"><div class="wrap">
 <a class="brand" href="#home" aria-label="Back to top">CF</a>
-<div class="links"><a href="#about">About the tour</a><a href="#gallery">Gallery</a><a href="#skills">Skills</a><a href="#reflection">Reflection</a><a href="#certs">Certificates</a></div>
-<button id="editBtn" type="button" aria-pressed="false">Edit</button>
+<div class="links"><a href="#me">About me</a><a href="#about">About the tour</a><a href="#gallery">Gallery</a><a href="#skills">Skills</a><a href="#reflection">Reflection</a><a href="#certs">Certificates</a></div>
 </div></nav>
 
 <style>
@@ -62,7 +55,6 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .photo{aspect-ratio:4/5;border-radius:24px;background:#0b5a4e;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px #000a}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.photo label{position:absolute;bottom:14px;right:14px;background:var(--lime);color:var(--g);border-color:var(--lime)}
 .badge{position:absolute;left:14px;bottom:14px;background:#00463ce6;color:var(--lime);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.35}
 .badge b{display:block;color:#fff;font:700 18px "Inter Tight",sans-serif}
 .cta{background:var(--lime);color:var(--g);border-color:var(--lime)}
@@ -72,19 +64,46 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 <header class="hero" id="home"><div class="wrap">
 <div>
 <p class="lab">BSIT educational tour portfolio</p>
-<h1 contenteditable="false" data-k="name">Clark T. Fecundo</h1>
-<p class="sub" contenteditable="false" data-k="tagline">A BSIT student from Holy Cross of Davao College, documenting a day spent inside two of Davao City's technology companies.</p>
+<h1>Clark T. Fecundo</h1>
+<p class="sub">A 3rd year BS Information Technology student at Holy Cross of Davao College, documenting a day spent inside two of Davao City's technology companies.</p>
 <div class="meta">
-<span>Course<b contenteditable="false" data-k="course">BS Information Technology</b></span>
-<span>College<b contenteditable="false" data-k="college">Engineering and Technology</b></span>
-<span>School<b contenteditable="false" data-k="school">Holy Cross of Davao College</b></span>
+<span>Course<b>BS Information Technology</b></span>
+<span>Year level<b>3rd year</b></span>
+<span>School<b>Holy Cross of Davao College</b></span>
 </div>
 <div class="acts"><a class="btn cta" href="#about">Explore my journal →</a><a class="btn ghost" href="#certs">View certificate</a></div>
 </div>
 <div class="photo" id="heroPhoto"><img id="heroDef" src="photos/portrait.jpg" alt="Portrait of Clark T. Fecundo">
-<div class="badge"><b>Nov 25, 2026</b>Educational tour · Davao City</div>
-<label class="btn only-edit">Change photo<input type="file" accept="image/*" id="heroIn"></label></div>
+<div class="badge"><b>Nov 25, 2026</b>Educational tour · Davao City</div></div>
 </div></header>
+
+<style>
+#me .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start}
+#me .bio p{font-size:18px;margin:0 0 16px;max-width:62ch}
+#me .bio p:first-child{font-size:21px;line-height:1.5}
+.idc{border:1px solid var(--line);border-radius:18px;padding:8px 22px;background:var(--card)}
+.idc div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.idc div:last-child{border:0}.idc span{color:var(--mute)}.idc b{font-weight:600;text-align:right}
+@media(max-width:760px){#me .wrap{grid-template-columns:1fr;gap:24px}}
+</style>
+<section id="me"><div class="wrap">
+<div class="rv">
+<p class="lab">About me</p>
+<h2>Hi, I'm Clark.</h2>
+<div class="idc" style="margin-top:24px">
+<div><span>Program</span><b>BS Information Technology</b></div>
+<div><span>Year level</span><b>3rd year</b></div>
+<div><span>School</span><b>Holy Cross of Davao College</b></div>
+<div><span>Department</span><b>College of Engineering and Technology</b></div>
+<div><span>Based in</span><b>Davao City</b></div>
+</div>
+</div>
+<div class="bio rv">
+<p>I'm Clark T. Fecundo, a 3rd year BS Information Technology student at Holy Cross of Davao College in Davao City.</p>
+<p>In my three years in IT, I've studied programming, networking, databases and systems, and I enjoy seeing how those pieces fit together to make technology that people rely on every day. I learn best by doing: building projects, troubleshooting problems and figuring out how things work under the hood.</p>
+<p>This portfolio documents our College of Engineering and Technology educational tour in Davao City, where I got to see the IT industry up close. It's a record of what I saw, what I learned and how the experience shaped the kind of IT professional I want to become.</p>
+</div>
+</div></section>
 
 <style>
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin:28px 0 40px}
@@ -102,7 +121,7 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .co dt{color:var(--lime)}}
 @media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cos{grid-template-columns:1fr}}
 </style>
-<section id="about"><div class="wrap">
+<section id="about" style="padding-top:0"><div class="wrap">
 <p class="lab">About the tour</p>
 <h2>A day inside Davao's IT industry</h2>
 <div class="facts">
@@ -111,18 +130,18 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 <div><span class="lab">Companies</span><b>2 visits</b></div>
 <div><span class="lab">Organized by</span><b>World of Adventures Travel and Tours</b></div>
 </div>
-<p class="intro" contenteditable="false" data-k="intro">On November 25, 2026, I joined the College of Engineering and Technology educational tour with my fellow IT, ECE and CpE students from Holy Cross of Davao College. We visited PLDT Vitro Inc. and Jairosoft Inc., two companies that show two sides of the IT industry: the infrastructure that keeps data and connections running, and the software teams that build solutions on top of it. Going in, I wanted to see how the topics we study in class, like networking, systems and software development, actually look in a real workplace.</p>
+<p class="intro">On November 25, 2026, I joined the College of Engineering and Technology educational tour with my fellow IT, ECE and CpE students from Holy Cross of Davao College. We visited PLDT Vitro Inc. and Jairosoft Inc., two companies that show two sides of the IT industry: the infrastructure that keeps data and connections running, and the software teams that build solutions on top of it. Going in, I wanted to see how the topics we study in class, like networking, systems and software development, actually look in a real workplace.</p>
 
 <div class="cos">
 <article class="co rv"><img class="cimg" src="photos/vitro-lobby.jpg" alt="HCDC students at the Vitro Davao and ePLDT lobby" loading="lazy"><span class="tag">Poblacion District, Davao City</span><h3>PLDT Vitro Inc.</h3><p class="kind">Data center and infrastructure</p><dl>
-<dt>About the company</dt><dd contenteditable="false" data-k="c1saw">VITRO Inc. is the data center company of the PLDT Group under ePLDT. Its Davao facility, at the PLDT Ponciano Exchange building on C. Bangoy Street, opened in 2017 as the first data center in Mindanao. It provides hosting, colocation and business continuity services, and it sits beside a cable landing station that connects Mindanao to PLDT's international gateways.</dd>
-<dt>What stood out</dt><dd contenteditable="false" data-k="c1learn">Our group was welcomed at the Vitro Davao lobby, and we joined a session at the PLDT InnoLab. It made concepts like uptime, redundancy and data security feel real: a facility like this is built around keeping servers cool, powered, protected and connected at all times, with features such as hot-aisle and cold-aisle cooling, layered physical security and a gas-based fire suppression system.</dd>
-<dt>My reflection</dt><dd contenteditable="false" data-k="c1ref">This visit showed me that behind every app and website is physical infrastructure that someone has to design, monitor and protect. It made me appreciate networking and system administration more, and it opened my eyes to data center work as a possible career path for IT graduates here in Davao.</dd>
+<dt>About the company</dt><dd>VITRO Inc. is the data center company of the PLDT Group under ePLDT. Its Davao facility, at the PLDT Ponciano Exchange building on C. Bangoy Street, opened in 2017 as the first data center in Mindanao. It provides hosting, colocation and business continuity services, and it sits beside a cable landing station that connects Mindanao to PLDT's international gateways.</dd>
+<dt>What stood out</dt><dd>Our group was welcomed at the Vitro Davao lobby, and we joined a session at the PLDT InnoLab. It made concepts like uptime, redundancy and data security feel real: a facility like this is built around keeping servers cool, powered, protected and connected at all times, with features such as hot-aisle and cold-aisle cooling, layered physical security and a gas-based fire suppression system.</dd>
+<dt>My reflection</dt><dd>This visit showed me that behind every app and website is physical infrastructure that someone has to design, monitor and protect. It made me appreciate networking and system administration more, and it opened my eyes to data center work as a possible career path for IT graduates here in Davao.</dd>
 </dl></article>
 <article class="co rv"><img class="cimg" src="photos/jairosoft-building.jpg" alt="Jairosoft and Jairo Institute of Technology building" loading="lazy" style="object-position:50% 45%"><span class="tag">Buhangin, Davao City</span><h3>Jairosoft Inc.</h3><p class="kind">Software development and training</p><dl>
-<dt>About the company</dt><dd contenteditable="false" data-k="c2saw">Jairosoft Inc. is a Davao-based technology company that builds software solutions for businesses using Agile methods. Its building in Buhangin also houses the Jairo Institute of Technology, which offers TESDA-accredited programs such as Computer Servicing NCII and web development with Bubble.io, a low-code platform.</dd>
-<dt>What stood out</dt><dd contenteditable="false" data-k="c2learn">Seeing a software company and a training institute under one roof showed me how closely the industry and education can work together. It highlighted the skills companies look for in developers today, from teamwork and project management to newer tools like low-code platforms.</dd>
-<dt>My reflection</dt><dd contenteditable="false" data-k="c2ref">Jairosoft made software development feel closer and more achievable. A company like this, right here in Davao, building software for real clients, reminded me that I don't need to leave the city to grow in the IT field. It motivated me to keep improving my own projects and coding skills.</dd>
+<dt>About the company</dt><dd>Jairosoft Inc. is a Davao-based technology company that builds software solutions for businesses using Agile methods. Its building in Buhangin also houses the Jairo Institute of Technology, which offers TESDA-accredited programs such as Computer Servicing NCII and web development with Bubble.io, a low-code platform.</dd>
+<dt>What stood out</dt><dd>Seeing a software company and a training institute under one roof showed me how closely the industry and education can work together. It highlighted the skills companies look for in developers today, from teamwork and project management to newer tools like low-code platforms.</dd>
+<dt>My reflection</dt><dd>Jairosoft made software development feel closer and more achievable. A company like this, right here in Davao, building software for real clients, reminded me that I don't need to leave the city to grow in the IT field. It motivated me to keep improving my own projects and coding skills.</dd>
 </dl></article>
 </div>
 
@@ -150,18 +169,12 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 #skills .lab{color:#3d5a4f}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
 .chip{background:var(--g);color:#fff;border-radius:999px;padding:10px 18px;font-weight:500;display:flex;align-items:center;gap:8px}
-.chip button{min-height:28px;width:28px;padding:0;justify-content:center;border-color:#ffffff55;font-size:14px}
-.add{display:flex;gap:10px;flex-wrap:wrap}
-.add input{font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #10251f55;background:#fff;color:#10251f;flex:1;max-width:340px}
-#skills .note{font-size:13px;color:#3d5a4f;margin:6px 0 0}
 </style>
 <section id="skills"><div class="wrap">
 <p class="lab">Skills</p>
 <h2>What I took home from the tour</h2>
 <p style="max-width:62ch;margin:14px 0 0">The tour connected what I learn in class to how the IT industry actually works. These are the areas I understand better now.</p>
 <div class="chips" id="chips"></div>
-<p class="note" id="skNote"></p>
-<form class="add only-edit" id="addSkill"><input id="skIn" placeholder="Network infrastructure" aria-label="New skill"><button type="submit">Add skill</button></form>
 </div></section>
 
 <style>
@@ -179,15 +192,15 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 <section id="reflection"><div class="wrap">
 <div class="rv">
 <p class="lab">Final reflection</p>
-<p class="quote" contenteditable="false" data-k="quote">I don't need to leave Davao to grow in the IT field.</p>
+<p class="quote">I don't need to leave Davao to grow in the IT field.</p>
 </div>
 <div class="refl rv">
-<p contenteditable="false" data-k="final1">Before the tour, networking, systems and software development were mostly topics in lectures and lab activities. Walking through PLDT Vitro and Jairosoft showed me how those topics fit together in real work: one company keeps the infrastructure running every hour of the day, and the other builds software for clients on top of it.</p>
-<p contenteditable="false" data-k="final2">The tour also changed how I see my own path. There are real careers here in Davao, in data centers, in software teams and in training, and the skills they ask for are ones I can start building now as a student.</p>
+<p>Before the tour, networking, systems and software development were mostly topics in lectures and lab activities. Walking through PLDT Vitro and Jairosoft showed me how those topics fit together in real work: one company keeps the infrastructure running every hour of the day, and the other builds software for clients on top of it.</p>
+<p>The tour also changed how I see my own path. There are real careers here in Davao, in data centers, in software teams and in training, and the skills they ask for are ones I can start building now as a student.</p>
 <ul class="take">
-<li><i>1</i><span contenteditable="false" data-k="t1">Behind every app and website is physical infrastructure that has to be designed, monitored and protected.</span></li>
-<li><i>2</i><span contenteditable="false" data-k="t2">Industry and education work closely together, and companies value teamwork and willingness to learn new tools.</span></li>
-<li><i>3</i><span contenteditable="false" data-k="t3">I want to keep improving my own projects and coding skills so I am ready for internships and work after graduation.</span></li>
+<li><i>1</i><span>Behind every app and website is physical infrastructure that has to be designed, monitored and protected.</span></li>
+<li><i>2</i><span>Industry and education work closely together, and companies value teamwork and willingness to learn new tools.</span></li>
+<li><i>3</i><span>I want to keep improving my own projects and coding skills so I am ready for internships and work after graduation.</span></li>
 </ul>
 </div>
 </div></section>
@@ -201,7 +214,6 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 .cert img{width:100%;height:100%;object-fit:contain;display:block}
 .cert .cap{padding:12px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .cert .cap span{font-weight:500}
-.cert .cap button{min-height:34px;padding:0 12px;font-size:13px}
 .cert.main .cap{flex-direction:column;align-items:flex-start;justify-content:center;padding:28px;gap:6px}
 .cert.main h3{font-size:26px}
 .cert.main dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
@@ -216,60 +228,33 @@ body.edit nav #editBtn{background:var(--coral);border-color:var(--coral);color:#
 .lb .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font-size:14px}
 .lb .ft button{background:#000a;color:#fff}
 .lb #lbCap{text-align:center;flex:1}
-.up{margin-top:18px}
 </style>
 <section id="certs"><div class="wrap">
 <p class="lab">Certificates and documents</p>
 <h2>Proof of completion</h2>
 <div class="grid" id="certGrid"></div>
-<label class="btn up only-edit">Add another document<input type="file" accept="image/*" id="certIn" multiple></label>
-<p class="lab only-edit" style="margin-top:14px">Upload images (JPG or PNG). Take a photo or screenshot of a PDF certificate first.</p>
 </div></section>
 
 <style>
 footer{background:var(--g);color:var(--lime);padding:40px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 footer a{color:var(--lime)}
-.reset{border-color:#ffffff55;color:#fff;min-height:36px;font-size:13px}
 #top{position:fixed;right:16px;bottom:16px;z-index:6;width:44px;padding:0;justify-content:center;background:var(--g);color:var(--lime);border-color:var(--g);opacity:0;pointer-events:none;transition:opacity .2s}
 #top.on{opacity:1;pointer-events:auto}
-@media print{nav,#top,.only-edit,.acts,.lb,.reset{display:none!important}.hero,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rv{opacity:1;transform:none}section{padding:28px 0}.co,.cert,figure{break-inside:avoid}html{scroll-behavior:auto}}
+@media print{nav,#top,.acts,.lb{display:none!important}.hero,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rv{opacity:1;transform:none}section{padding:28px 0}.co,.cert,figure{break-inside:avoid}html{scroll-behavior:auto}}
 </style>
-<footer><div class="wrap"><span><span data-k="name2">Clark T. Fecundo</span> · BSIT educational tour 2026 · Holy Cross of Davao College, Davao City</span><button type="button" class="reset only-edit" id="resetBtn">Reset all edits</button></div></footer>
+<footer><div class="wrap"><span><span>Clark T. Fecundo</span> · BSIT educational tour 2026 · Holy Cross of Davao College, Davao City</span></div></footer>
 <button type="button" id="top" aria-label="Back to top">↑</button>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="bar"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbX">Close</button></div><div class="box"><img id="lbImg" alt=""></div><div class="ft"><button type="button" id="lbP" aria-label="Previous image">← Prev</button><span id="lbCap"></span><button type="button" id="lbN" aria-label="Next image">Next →</button></div></div>
 
 <script>
 {
-const KEY='edutour-v2';
-const DEF_SKILLS=['Data center fundamentals','Network and connectivity infrastructure','Business continuity and disaster recovery','Agile software development','Low-code web development','Professional conduct in an industry setting'];
-let st={text:{},skills:DEF_SKILLS.slice(),skillsSample:false,hero:'',certs:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('Storage is full. Try smaller images.')}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){const t=document.createElement('div');t.textContent=m;t.setAttribute('role','status');t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14201d;color:#fff;padding:10px 16px;border-radius:999px;z-index:30;font-size:14px';document.body.append(t);setTimeout(()=>t.remove(),2600)}
 
-/* editable text */
-const eds=[...document.querySelectorAll('[data-k][contenteditable]')];
-eds.forEach(el=>{const k=el.dataset.k;if(st.text[k])el.textContent=st.text[k];el.addEventListener('input',()=>{st.text[k]=el.textContent.trim();if(k==='name')syncName();save()})});
-function syncName(){const n=$('[data-k=name]').textContent.trim()||'Your name';$('[data-k=name2]').textContent=n;$('#heroDef').alt='Portrait of '+n}
-syncName();
-let edit=false;
-$('#editBtn').addEventListener('click',()=>{edit=!edit;document.body.classList.toggle('edit',edit);eds.forEach(el=>el.contentEditable=edit);$('#editBtn').textContent=edit?'Done':'Edit';$('#editBtn').setAttribute('aria-pressed',edit);renderSkills();renderCerts();if(!edit)toast('Saved in this browser')});
-let armed=false;
-$('#resetBtn').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Click again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset all edits'},3000);return}try{localStorage.removeItem(KEY)}catch(x){}location.reload()});
-
-/* hero photo */
-function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const sc=Math.min(1,max/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*sc);c.height=Math.round(i.height*sc);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
-function renderHero(){if(st.hero)$('#heroDef').src=st.hero}
-$('#heroIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{st.hero=await shrink(f,1400);save();renderHero()}catch(x){toast('Could not read that image')}e.target.value=''});
-
-/* skills */
-function renderSkills(){$('#chips').innerHTML=st.skills.map((s,i)=>`<span class="chip">${esc(s)}${edit?`<button type="button" data-i="${i}" aria-label="Remove ${esc(s)}">×</button>`:''}</span>`).join('');$('#skNote').style.display=st.skillsSample?'':'none'}
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.skills.splice(+b.dataset.i,1);st.skillsSample=false;save();renderSkills()});
-$('#addSkill').addEventListener('submit',e=>{e.preventDefault();const v=$('#skIn').value.trim();if(!v)return;if(st.skillsSample){st.skills=[];st.skillsSample=false}st.skills.push(v);$('#skIn').value='';save();renderSkills()});
+const SKILLS=['Data center fundamentals','Network and connectivity infrastructure','Business continuity and disaster recovery','Agile software development','Low-code web development','Professional conduct in an industry setting'];
+$('#chips').innerHTML=SKILLS.map(s=>`<span class="chip">${esc(s)}</span>`).join('');
 
 /* lightbox with a list of images */
 let zoom=1,list=[],idx=0,back=null;const lb=$('#lb'),li=$('#lbImg');
@@ -288,14 +273,10 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(tx==null||zoom!==1)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
 
-/* certificates */
-const fixed=[{src:'photos/certificate.jpg',cap:'Certificate of completion · World of Adventures Travel and Tours'}];
-const certList=()=>fixed.concat(st.certs);
-function renderCerts(){const g=$('#certGrid');
-g.innerHTML=`<div class="cert main"><button type="button" class="im" data-z="0" aria-label="Zoom certificate of completion"><img src="${fixed[0].src}" alt="${esc(fixed[0].cap)}"></button><div class="cap"><p class="lab" style="margin:0">Certificate</p><h3>Certificate of completion</h3><dl><dt>Awarded to</dt><dd>${esc($('[data-k=name]').textContent.trim())}</dd><dt>Issued by</dt><dd>World of Adventures Travel and Tours</dd><dt>Date</dt><dd>November 25, 2026</dd><dt>Companies</dt><dd>PLDT Vitro Inc. · Jairosoft Inc.</dd></dl></div></div>`+st.certs.map((c,i)=>`<div class="cert"><button type="button" class="im" data-z="${i+1}" aria-label="Zoom ${esc(c.cap)}"><img src="${c.src}" alt="${esc(c.cap)}"></button><div class="cap"><span ${edit?'contenteditable="true"':''} data-c="${i}">${esc(c.cap)}</span>${edit?`<button type="button" data-d="${i}">Remove</button>`:''}</div></div>`).join('')}
-$('#certGrid').addEventListener('click',e=>{const z=e.target.closest('[data-z]'),d=e.target.closest('[data-d]');if(d){st.certs.splice(+d.dataset.d,1);save();renderCerts()}else if(z)openLb(certList(),+z.dataset.z)});
-$('#certGrid').addEventListener('input',e=>{const c=e.target.dataset.c;if(c!=null){st.certs[+c].cap=e.target.textContent.trim();save()}});
-$('#certIn').addEventListener('change',async e=>{for(const f of e.target.files){try{st.certs.push({src:await shrink(f,1800),cap:'Supporting document'})}catch(x){toast('Could not read '+f.name)}}save();renderCerts();e.target.value=''});
+/* certificate */
+const cert=[{src:'photos/certificate.jpg',cap:'Certificate of completion · World of Adventures Travel and Tours'}];
+$('#certGrid').innerHTML=`<div class="cert main"><button type="button" class="im" aria-label="Zoom certificate of completion"><img src="${cert[0].src}" alt="${esc(cert[0].cap)}"></button><div class="cap"><p class="lab" style="margin:0">Certificate</p><h3>Certificate of completion</h3><dl><dt>Awarded to</dt><dd>Clark T. Fecundo</dd><dt>Issued by</dt><dd>World of Adventures Travel and Tours</dd><dt>Date</dt><dd>November 25, 2026</dd><dt>Companies</dt><dd>PLDT Vitro Inc. · Jairosoft Inc.</dd></dl></div></div>`;
+$('#certGrid .im').addEventListener('click',()=>openLb(cert,0));
 
 /* gallery */
 const pics=[
@@ -318,7 +299,6 @@ const topBtn=$('#top');
 addEventListener('scroll',()=>topBtn.classList.toggle('on',scrollY>700),{passive:true});
 topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 
-renderHero();renderSkills();renderCerts();
 }
 </script>
 </body>
