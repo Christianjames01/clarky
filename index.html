@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Educational tour portfolio</title>
-<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery with a full-screen viewer, a skills list, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
+<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery where each photo opens full screen with zoom and a description, a skills list, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
 <meta name="description" content="Clark T. Fecundo's BSIT educational tour portfolio: visits to PLDT Vitro Inc. and Jairosoft Inc. in Davao City, November 25, 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300463c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e6f5c8'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,15 +219,28 @@ nav .links a.on{background:var(--lime);color:var(--g)}
 .cert.main dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
 .cert.main dt{color:var(--mute)}.cert.main dd{margin:0}
 @media(max-width:760px){.cert.main{grid-template-columns:1fr}}
-.lb{position:fixed;inset:0;background:#000e;z-index:20;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:14px}
+.lb{position:fixed;inset:0;background:#000f;z-index:20;display:none;grid-template-columns:minmax(0,1fr) 360px;color:#fff}
 .lb.on{display:grid}
-.lb .bar{display:flex;gap:8px;justify-content:flex-end;color:#fff;flex-wrap:wrap}
-.lb .bar button{background:#000a}
-.lb .box{overflow:auto;display:grid;place-items:center;min-height:0;padding:10px 0}
-.lb img{display:block;max-width:none;transition:width .2s}
-.lb .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font-size:14px}
-.lb .ft button{background:#000a;color:#fff}
-.lb #lbCap{text-align:center;flex:1}
+.lb .stage{position:relative;overflow:auto;min-height:0;display:grid;padding:12px;overscroll-behavior:contain}
+.lb .stage img{display:block;margin:auto;max-width:none;cursor:zoom-in;user-select:none;-webkit-user-drag:none;transition:opacity .25s}
+.lb.z .stage img{cursor:zoom-out}
+.lb .stage img.ld{opacity:0}
+.lb .side{background:#0d1a17;border-left:1px solid #ffffff1a;display:flex;flex-direction:column;padding:20px 22px;gap:14px;overflow:auto}
+.lb .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lb .cnt{font-size:13px;color:#9fb0aa}
+.lb button{color:#fff;border-color:#ffffff55;background:transparent}
+.lb button:hover{background:#ffffff14}
+.lb h3{font-size:24px;line-height:1.15}
+.lb .tg{align-self:flex-start;background:var(--lime);color:var(--g);font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.lb .ds{margin:0;color:#d6e2dc;font-size:15px;line-height:1.6}
+.lb .zm{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid #ffffff1a;flex-wrap:wrap}
+.lb .zm span{font-size:13px;color:#9fb0aa;min-width:44px;text-align:center}
+.lb .nv{display:flex;gap:8px}.lb .nv button{flex:1;justify-content:center}
+.lb .hint{font-size:12px;color:#7f928b;margin:0}
+.lb .arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;padding:0;justify-content:center;background:#000a;font-size:20px;z-index:1}
+.lb .arr.l{left:12px}.lb .arr.r{right:12px}
+.lb .stwrap{position:relative;min-height:0;display:grid}
+@media(max-width:860px){.lb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.lb .side{border-left:0;border-top:1px solid #ffffff1a;max-height:44vh;padding:14px 16px;gap:10px}.lb h3{font-size:20px}.lb .arr{display:none}}
 </style>
 <section id="certs"><div class="wrap">
 <p class="lab">Certificates and documents</p>
@@ -246,7 +259,7 @@ footer a{color:var(--lime)}
 <footer><div class="wrap"><span><span>Clark T. Fecundo</span> · BSIT educational tour 2026 · Holy Cross of Davao College, Davao City</span></div></footer>
 <button type="button" id="top" aria-label="Back to top">↑</button>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="bar"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="lbX">Close</button></div><div class="box"><img id="lbImg" alt=""></div><div class="ft"><button type="button" id="lbP" aria-label="Previous image">← Prev</button><span id="lbCap"></span><button type="button" id="lbN" aria-label="Next image">Next →</button></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="stwrap"><div class="stage" id="stage"><img id="lbImg" alt=""></div><button type="button" class="arr l" id="aP" aria-label="Previous photo">←</button><button type="button" class="arr r" id="aN" aria-label="Next photo">→</button></div><div class="side"><div class="top"><span class="cnt" id="lbCnt"></span><button type="button" id="lbX">Close ✕</button></div><span class="tg" id="lbTag"></span><h3 id="lbT"></h3><p class="ds" id="lbD"></p><div class="zm"><button type="button" id="zo" aria-label="Zoom out">−</button><span id="zv">Fit</span><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zf">Fit to screen</button></div><p class="hint">Click the photo to zoom in on that spot. Use the arrow keys or swipe to move between photos.</p><div class="nv"><button type="button" id="lbP">← Previous</button><button type="button" id="lbN">Next →</button></div></div></div>
 
 <script>
 {
@@ -256,37 +269,48 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const SKILLS=['Data center fundamentals','Network and connectivity infrastructure','Business continuity and disaster recovery','Agile software development','Low-code web development','Professional conduct in an industry setting'];
 $('#chips').innerHTML=SKILLS.map(s=>`<span class="chip">${esc(s)}</span>`).join('');
 
-/* lightbox with a list of images */
-let zoom=1,list=[],idx=0,back=null;const lb=$('#lb'),li=$('#lbImg');
-function setZ(){li.style.width=Math.round(Math.min(innerWidth-40,1000)*zoom)+'px'}
-function show(){const it=list[idx];li.src=it.src;li.alt=it.cap;$('#lbCap').textContent=it.cap+(list.length>1?`  (${idx+1} of ${list.length})`:'');zoom=1;setZ();const multi=list.length>1;$('#lbP').style.visibility=$('#lbN').style.visibility=multi?'':'hidden'}
-function openLb(l,i){list=l;idx=i;back=document.activeElement;show();lb.classList.add('on');document.body.style.overflow='hidden';$('#lbX').focus()}
+/* photo viewer */
+let zoom=1,list=[],idx=0,back=null;const lb=$('#lb'),li=$('#lbImg'),stage=$('#stage');
+function fit(){const nw=li.naturalWidth||1,nh=li.naturalHeight||1;return Math.min((stage.clientWidth-24)/nw,(stage.clientHeight-24)/nh,1.5)}
+function setZ(cx,cy){const f=fit(),w=li.naturalWidth*f*zoom,h=li.naturalHeight*f*zoom;
+const rx=cx==null?.5:(stage.scrollLeft+cx)/Math.max(stage.scrollWidth,1),ry=cy==null?.5:(stage.scrollTop+cy)/Math.max(stage.scrollHeight,1);
+li.style.width=w+'px';li.style.height=h+'px';lb.classList.toggle('z',zoom>1);$('#zv').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%';
+stage.scrollLeft=rx*stage.scrollWidth-(cx==null?stage.clientWidth/2:cx);stage.scrollTop=ry*stage.scrollHeight-(cy==null?stage.clientHeight/2:cy)}
+function show(){const it=list[idx];zoom=1;li.classList.add('ld');li.onload=()=>{setZ();li.classList.remove('ld')};li.src=it.src;li.alt=it.cap;
+$('#lbT').textContent=it.cap;$('#lbD').textContent=it.desc||'';$('#lbTag').textContent=it.tag||'';$('#lbTag').style.display=it.tag?'':'none';
+const multi=list.length>1;$('#lbCnt').textContent=multi?`Photo ${idx+1} of ${list.length}`:'';
+['#lbP','#lbN','#aP','#aN'].forEach(s=>$(s).style.display=multi?'':'none');if(li.complete&&li.naturalWidth){setZ();li.classList.remove('ld')}}
+function openLb(l,i){list=l;idx=i;back=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';show();$('#lbX').focus()}
 function closeLb(){lb.classList.remove('on');document.body.style.overflow='';if(back)back.focus()}
 const step=d=>{idx=(idx+d+list.length)%list.length;show()};
-$('#lbP').addEventListener('click',()=>step(-1));
-$('#lbN').addEventListener('click',()=>step(1));
+['#lbP','#aP'].forEach(s=>$(s).addEventListener('click',()=>step(-1)));
+['#lbN','#aN'].forEach(s=>$(s).addEventListener('click',()=>step(1)));
 $('#zi').addEventListener('click',()=>{zoom=Math.min(4,zoom+.5);setZ()});
-$('#zo').addEventListener('click',()=>{zoom=Math.max(.5,zoom-.5);setZ()});
+$('#zo').addEventListener('click',()=>{zoom=Math.max(1,zoom-.5);setZ()});
+$('#zf').addEventListener('click',()=>{zoom=1;setZ()});
+li.addEventListener('click',e=>{const r=stage.getBoundingClientRect();zoom=zoom>1?1:2.5;setZ(e.clientX-r.left,e.clientY-r.top)});
 $('#lbX').addEventListener('click',closeLb);
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('box'))closeLb()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
-let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',e=>{if(tx==null||zoom!==1)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+stage.addEventListener('click',e=>{if(e.target===stage)closeLb()});
+addEventListener('resize',()=>{if(lb.classList.contains('on'))setZ()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key==='+'||e.key==='='){zoom=Math.min(4,zoom+.5);setZ()}else if(e.key==='-'){zoom=Math.max(1,zoom-.5);setZ()}});
+let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx==null||zoom!==1)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
 
 /* certificate */
-const cert=[{src:'photos/certificate.jpg',cap:'Certificate of completion · World of Adventures Travel and Tours'}];
+const cert=[{src:'photos/certificate.jpg',cap:'Certificate of completion',tag:'Nov 25, 2026',desc:'My certificate of completion from World of Adventures Travel and Tours for the educational tour in Davao City on November 25, 2026. It lists the two companies we visited, PLDT Vitro Inc. in Poblacion District and Jairosoft Inc. in Buhangin, and is signed by our DOT-accredited tour guide and the WATT operations manager.'}];
 $('#certGrid').innerHTML=`<div class="cert main"><button type="button" class="im" aria-label="Zoom certificate of completion"><img src="${cert[0].src}" alt="${esc(cert[0].cap)}"></button><div class="cap"><p class="lab" style="margin:0">Certificate</p><h3>Certificate of completion</h3><dl><dt>Awarded to</dt><dd>Clark T. Fecundo</dd><dt>Issued by</dt><dd>World of Adventures Travel and Tours</dd><dt>Date</dt><dd>November 25, 2026</dd><dt>Companies</dt><dd>PLDT Vitro Inc. · Jairosoft Inc.</dd></dl></div></div>`;
 $('#certGrid .im').addEventListener('click',()=>openLb(cert,0));
 
 /* gallery */
 const pics=[
-{src:'photos/jairosoft-group.jpg',cap:'With classmates outside Jairosoft',w:0},
-{src:'photos/jairosoft-building.jpg',cap:'Jairosoft and Jairo Institute of Technology, Buhangin',w:0},
-{src:'photos/journal.jpg',cap:'My HCDC learning journal for the tour',w:0},
-{src:'photos/vitro-lobby.jpg',cap:'Our group at the Vitro Davao and ePLDT lobby',w:1},
-{src:'photos/innolab.jpg',cap:'Session at PLDT InnoLab',w:1}];
+{src:'photos/jairosoft-group.jpg',cap:'With classmates outside Jairosoft',tag:'Jairosoft Inc. · Buhangin',w:0,desc:'A few of us from the HCDC tour group in front of the Jairosoft and JIT building, wearing our College of Engineering and Technology tour shirts and holding our HCDC learning journals.'},
+{src:'photos/jairosoft-building.jpg',cap:'Jairosoft and Jairo Institute of Technology',tag:'Jairosoft Inc. · Buhangin',w:0,desc:'The blue glass building in Buhangin is home to both Jairosoft Inc., a software company that builds solutions for businesses, and the Jairo Institute of Technology, which offers TESDA-accredited programs like Computer Servicing NCII and low-code web development.'},
+{src:'photos/journal.jpg',cap:'My HCDC learning journal',tag:'Tour notes',w:0,desc:'The Holy Cross of Davao College Learning Journal I carried during the tour, where I wrote down notes and reflections from each company visit.'},
+{src:'photos/vitro-lobby.jpg',cap:'Our group at the Vitro Davao lobby',tag:'PLDT Vitro Inc. · Poblacion',w:1,desc:'Our group at the Vitro Davao and ePLDT lobby. Vitro Davao is the PLDT Group\'s data center in the city, and when it opened in 2017 it became the first data center in Mindanao.'},
+{src:'photos/innolab.jpg',cap:'Session at PLDT InnoLab',tag:'PLDT Vitro Inc. · Poblacion',w:1,desc:'The whole tour group of IT, ECE and CpE students at the PLDT InnoLab, where we sat in on a session with the PLDT team during our visit.'}];
 $('#gal').innerHTML=pics.map((p,i)=>`<figure class="rv ${p.w?'w':''}"><button type="button" data-g="${i}" aria-label="View: ${esc(p.cap)}"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"></button><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)openLb(pics,+b.dataset.g)});
+$('#heroDef').style.cursor='zoom-in';$('#heroDef').addEventListener('click',()=>openLb([{src:$('#heroDef').src,cap:'Clark T. Fecundo',tag:'3rd year BSIT',desc:'3rd year BS Information Technology student at Holy Cross of Davao College, Davao City.'}],0));
 document.querySelectorAll('.cimg').forEach(im=>{im.style.cursor='zoom-in';im.addEventListener('click',()=>{const i=pics.findIndex(p=>im.src.endsWith(p.src));if(i>=0)openLb(pics,i)})});
 
 /* active nav link, reveal, back to top */
