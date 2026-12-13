@@ -75,10 +75,10 @@ const mdOpts = extra => ({
 });
 
 /* ---------- sidebar ---------- */
-function sidebar() {
+function sidebar(nameTag = 'h1') {
   const P = D.PROFILE, all = D.SKILLS.languages.concat(D.SKILLS.tools);
   return `<div class="head"><div class="av"><img id="avatar" src="${P.avatar}" alt="Portrait of ${esc(P.name)}"><span class="stat">${I('check-circle-fill')}${esc(P.status)}</span></div>
-<div><h1>${esc(P.name)}</h1><p class="sub">${esc(P.subtitle)}</p></div></div>
+<div><${nameTag} class="nm">${esc(P.name)}</${nameTag}><p class="sub">${esc(P.subtitle)}</p></div></div>
 <p class="bio">${esc(P.bio)}</p>
 <a class="btn btn-block" href="#journal">${I('repo')}Browse my journal</a>
 <div class="nums"><a href="#journal">${I('file')}<b>${entryCount}</b> entries</a><a href="#activities">${I('pulse')}<b>${D.ACTIVITIES.length}</b> activities</a><a href="#certificates">${I('trophy')}<b>1</b> certificate</a></div>
@@ -93,7 +93,7 @@ function sidebar() {
 ${P.links.map(l => `<li><a href="${l.href}" target="_blank" rel="noopener">${I(l.icon)}${esc(l.text)}</a></li>`).join('')}
 </ul></section></div>`;
 }
-const profile = main => `<div class="ctr prof"><aside class="side" aria-label="Profile">${sidebar()}</aside><main class="main">${main}</main></div>`;
+const profile = (main, nameTag) => `<div class="ctr prof"><aside class="side" aria-label="Profile">${sidebar(nameTag)}</aside><main class="main">${main}</main></div>`;
 
 /* ---------- contribution graph ---------- */
 const counts = {};
@@ -150,6 +150,21 @@ function timeline(list) {
 /* ---------- views ---------- */
 const S = { act: { q: '', term: '', subject: '', type: '' }, jr: { q: '', term: '', subject: '', category: '' }, pr: { q: '', lang: '' }, open: new Set(['educational-tour-2026']), view: 'preview' };
 
+/* Overview hero. The 3D scene mounts into #hero3d (js/hero3d.js); the SVG is its static fallback. */
+const HERO_FALLBACK = '<svg class="hero-fb" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M100 30 160.6 65v70L100 170 39.4 135V65Z"/><path d="M100 58 136 121H64Z"/><path d="M100 30v28M160.6 65 136 121M160.6 135 136 121M100 170 136 121M100 170 64 121M39.4 135 64 121M39.4 65 64 121M39.4 65 100 58M160.6 65 100 58" opacity=".55"/></g><ellipse cx="100" cy="100" rx="92" ry="30" fill="none" stroke="currentColor" stroke-width=".8" opacity=".3" transform="rotate(-20 100 100)"/></svg>';
+function hero() {
+  const P = D.PROFILE, sp = P.name.lastIndexOf(' ');
+  const lines = [P.name.slice(0, sp), P.name.slice(sp + 1)];
+  return `<section class="hero" aria-labelledby="heroT"><div class="hero-bg" aria-hidden="true"><i></i></div>
+<div class="ctr hero-in"><div class="hero-tx">
+<p class="eyebrow rv" style="--i:0">BS Information Technology · 3rd year · Holy Cross of Davao College</p>
+<h1 id="heroT">${lines.map((l, i) => `<span class="ln"><span style="--i:${i + 1}">${esc(l)}</span></span>`).join(' ')}</h1>
+<p class="lede rv" style="--i:3">${esc(P.bio)}</p>
+<div class="cta rv" style="--i:4"><a class="btn btn-lg btn-ink mag" href="#journal">${I('repo')}Browse my journal</a><a class="btn btn-lg mag" href="#projects">${I('table')}View projects</a></div>
+<ul class="hero-stats rv" style="--i:5"><li><b>${files.length}</b>journal files</li><li><b>${D.ACTIVITIES.length}</b>activities</li><li><b>1</b>certificate</li></ul>
+</div><div class="hero-3d" id="hero3d">${HERO_FALLBACK}</div></div></section>`;
+}
+
 function viewOverview() {
   const hm = heatmap();
   const pins = [
@@ -157,10 +172,10 @@ function viewOverview() {
     ...D.PROJECTS.map(p => ({ name: p.name, href: '#project--' + p.name, status: p.status, desc: p.desc, langs: p.langs, updated: p.updated }))
   ];
   const recent = D.ACTIVITIES.slice().sort((a, b) => b.date.localeCompare(a.date));
-  return profile(`<section class="box readme"><div class="box-hd"><b>${esc(D.PROFILE.name)}</b>/ README.md</div><div class="bd md">${M.render(D.ABOUT_MD, mdOpts())}</div></section>
+  return hero() + profile(`<section class="box readme"><div class="box-hd"><b>${esc(D.PROFILE.name)}</b>/ README.md</div><div class="bd md">${M.render(D.ABOUT_MD, mdOpts())}</div></section>
 <section><div class="sh"><h2>Pinned</h2></div><div class="pins">${pins.map(repoCard).join('')}</div></section>
 <section><div class="sh"><h2>${hm.total} ${hm.total === 1 ? 'activity' : 'activities'} in the last year</h2></div><div class="box">${hm.html}</div></section>
-<section><div class="sh"><h2>Contribution activity</h2><a href="#activities">View all</a></div>${timeline(recent)}</section>`);
+<section><div class="sh"><h2>Contribution activity</h2><a href="#activities">View all</a></div>${timeline(recent)}</section>`, 'h2');
 }
 
 function viewActivities() {
@@ -319,6 +334,7 @@ function route() {
   if ($('#plist')) fillProjects();
   if ($('#jlist')) fillDir();
   const cgs = $('.cg-scroll'); if (cgs) cgs.scrollLeft = cgs.scrollWidth;
+  if (PJ.hero) { const h3 = $('#hero3d'); h3 ? PJ.hero.mount(h3, D.ACTIVITIES.length) : PJ.hero.unmount(); }
   if (lastRoute !== null) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   lastRoute = h;
   closeDrawer();
@@ -360,6 +376,23 @@ app.addEventListener('click', async e => {
   }
 });
 app.addEventListener('click', e => { if (e.target.id === 'avatar') openLb([{ src: D.PROFILE.avatar, cap: D.PROFILE.name, tag: D.PROFILE.subtitle, desc: D.PROFILE.bio }], 0); });
+
+/* hero: cursor spotlight on the dot grid, and magnetic buttons (fine pointers only) */
+const finePtr = matchMedia('(pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+let ptrRaf = 0, ptrEv = null;
+app.addEventListener('pointermove', e => {
+  if (!finePtr.matches || calm.matches) return;
+  ptrEv = e;
+  if (ptrRaf) return;
+  ptrRaf = requestAnimationFrame(() => {
+    ptrRaf = 0; const ev = ptrEv, hs = ev.target.closest && ev.target.closest('.hero');
+    if (hs) { const r = hs.getBoundingClientRect(); hs.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); hs.style.setProperty('--my', (ev.clientY - r.top) + 'px'); }
+    const m = ev.target.closest && ev.target.closest('.mag');
+    $('.mag', app).forEach(b => { if (b !== m) b.style.transform = ''; });
+    if (m) { const r = m.getBoundingClientRect(); m.style.transform = `translate(${((ev.clientX - r.left) / r.width - .5) * 8}px,${((ev.clientY - r.top) / r.height - .5) * 6}px)`; }
+  });
+});
+app.addEventListener('pointerleave', () => $('.mag', app).forEach(b => (b.style.transform = '')));
 
 /* broken images get a visible fallback */
 document.addEventListener('error', e => {

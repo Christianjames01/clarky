@@ -40,7 +40,7 @@
 .side .av img{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
 .side .stat{position:absolute;left:4px;bottom:12%;display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:2em;background:var(--bg);font-size:12px;box-shadow:0 1px 3px var(--shadow)}
 .side .stat .oct{color:var(--ok-fg)}
-.side h1{font-size:24px;line-height:1.25;margin-top:16px}
+.side .nm{font-size:24px;line-height:1.25;margin-top:16px}
 .side .sub{font-size:20px;font-weight:300;color:var(--mute);line-height:24px}
 .side .bio{font-size:16px;margin:16px 0}
 .side .nums{display:flex;flex-wrap:wrap;gap:4px 12px;margin:16px 0;color:var(--mute)}
@@ -306,7 +306,7 @@
 .side .head{display:flex;align-items:center;gap:16px}
 .side .av{width:88px;flex:none}
 .side .stat{display:none}
-.side h1{margin-top:0;font-size:22px}
+.side .nm{margin-top:0;font-size:22px}
 .side .sub{font-size:16px}
 .side .more{display:none}
 .pins{grid-template-columns:minmax(0,1fr)}
