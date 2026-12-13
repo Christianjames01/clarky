@@ -311,7 +311,8 @@ const PROJECTS = [
       ['2445cd5', '2026-12-13', 'Rebuild as a GitHub-style portfolio journal'],
       ['4e5dc1a', '2026-12-13', 'Add latest commit to project history'],
       ['d8d0446', '2026-12-13', 'Remove GitHub username and repository links from the site'],
-      ['a824794', '2026-12-13', 'Preview: 3D hero on the Overview page']
+      ['a824794', '2026-12-13', 'Preview: 3D hero on the Overview page'],
+      ['c8212ab', '2026-12-13', 'Redesign: monochrome editorial portfolio with 3D hero and motion system']
     ],
     md: `# clarky
 
