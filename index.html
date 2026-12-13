@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Educational tour portfolio</title>
-<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery where each photo opens full screen with zoom and a description, a skills section with two rows of skill pills scrolling in opposite directions, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
+<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery where each photo opens full screen with zoom and a description, a skills section with two rows of language and tool logos scrolling in opposite directions, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
 <meta name="description" content="Clark T. Fecundo's BSIT educational tour portfolio: visits to PLDT Vitro Inc. and Jairosoft Inc. in Davao City, November 25, 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300463c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e6f5c8'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 <style>
 :root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0f1a18);--ink:light-dark(#14201d,#e8efe9);--mute:light-dark(#55625e,#9fb0aa);--line:light-dark(#dfe6e2,#26352f);--card:light-dark(#f4f8f1,#16241f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -215,35 +216,44 @@ button:focus-visible,.btn:focus-visible,.btn:focus-within,a:focus-visible{outlin
 </div></section>
 
 <style>
-#skills{background:var(--lime);color:#10251f}
+#skills{background:var(--lime);color:#10251f;overflow:hidden}
 #skills .lab{color:#3d5a4f}
-#skills{overflow:hidden}
 #skills .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-#skills .count{font:700 clamp(40px,6vw,64px)/1 "Inter Tight",sans-serif;color:var(--g)}
-#skills .count small{display:block;font:500 13px Inter,sans-serif;color:#3d5a4f;margin-top:6px;text-align:right}
-.mq{margin-top:36px;display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.row{display:flex;width:max-content;animation:mq var(--t,60s) linear infinite}
+#skills .count{font:700 clamp(40px,6vw,64px)/1 "Inter Tight",sans-serif;color:var(--g);margin:0}
+#skills .count small{display:block;font:500 13px Inter,sans-serif;color:#3d5a4f;margin-top:6px}
+.mq{margin-top:36px;display:grid;gap:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.row{display:flex;width:max-content;animation:mq 50s linear infinite}
 .row.rt{animation-direction:reverse}
 .mq:hover .row{animation-play-state:paused}
-.row ul{display:flex;gap:14px;list-style:none;margin:0;padding:0 14px 0 0}
-.chip{display:flex;align-items:center;gap:12px;white-space:nowrap;border-radius:999px;padding:10px 22px 10px 10px;font-weight:500;font-size:16px;background:var(--g);color:#fff}
-.chip .ic{width:20px;height:20px}
-.chip i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffffff1a;color:var(--lime)}
-.rt .chip{background:#fff;color:#10251f;box-shadow:inset 0 0 0 1px #10251f22}
-.rt .chip i{background:var(--g);color:var(--lime)}
+.row ul{display:flex;gap:16px;list-style:none;margin:0;padding:0 16px 0 0}
+.tc{display:flex;align-items:center;gap:14px;white-space:nowrap;border-radius:18px;padding:10px 24px 10px 10px;background:#fff;box-shadow:0 1px 0 #10251f14,0 8px 24px -14px #10251f55}
+.tc i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#f2f6ef;font-size:30px}
+.tc b{display:block;font:700 18px/1.15 "Inter Tight",sans-serif;color:#10251f}
+.tc small{display:block;font-size:13px;color:#55625e}
+.rt .tc{background:var(--g);box-shadow:none}
+.rt .tc i{background:#fff}
+.rt .tc b{color:#fff}.rt .tc small{color:#b9d6c6}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none;padding:0 20px;max-width:1140px;margin-inline:auto}.row{width:auto;animation:none}.row ul{flex-wrap:wrap;padding:0}.row ul[aria-hidden],.row.rt,.chip.d{display:none}}
+.tour{margin-top:44px;padding-top:24px;border-top:1px solid #10251f26}
+.tour ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:12px 0 0;padding:0}
+.tour li{display:flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px 7px 9px;font-size:14px;font-weight:500;background:#ffffff99;box-shadow:inset 0 0 0 1px #10251f1f}
+.tour .ic{width:18px;height:18px;color:var(--g)}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none;padding:0 20px;max-width:1140px;margin-inline:auto}.row{width:auto;animation:none}.row ul{flex-wrap:wrap;padding:0}.row ul[aria-hidden],.tc.d{display:none}}
 </style>
 <section id="skills">
 <div class="wrap head">
 <div>
 <p class="lab">Skills</p>
-<h2>What I took home from the tour</h2>
-<p style="max-width:62ch;margin:14px 0 0">The tour connected what I learn in class to how the IT industry actually works. These are the areas I understand better now.</p>
+<h2>Languages and tools I work with</h2>
+<p style="max-width:62ch;margin:14px 0 0">The technologies I've learned and used in my BSIT courses and projects, from building web pages to managing databases and code.</p>
 </div>
 <p class="count" id="skCount"></p>
 </div>
 <div class="mq" id="mq"></div>
+<div class="wrap tour">
+<p class="lab">Added from the educational tour</p>
+<ul id="tourSk"></ul>
+</div>
 </section>
 
 <style>
@@ -337,19 +347,35 @@ footer a{color:var(--lime)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* skills marquee: each row holds the full list, doubled so the loop is seamless */
-const SKILLS=[
+/* skills: two rows scroll in opposite directions; each row is doubled so the loop is seamless */
+const LANGS=[
+{n:'HTML',k:'Page structure',i:'html5-plain'},
+{n:'CSS',k:'Styling and layout',i:'css3-plain'},
+{n:'JavaScript',k:'Web interactivity',i:'javascript-plain'},
+{n:'PHP',k:'Server-side web',i:'php-plain'},
+{n:'Python',k:'Programming',i:'python-plain'},
+{n:'Java',k:'Object-oriented programming',i:'java-plain'},
+{n:'C++',k:'Programming fundamentals',i:'cplusplus-plain'}];
+const TOOLS=[
+{n:'MySQL',k:'Databases',i:'mysql-original'},
+{n:'Bootstrap',k:'Responsive design',i:'bootstrap-plain'},
+{n:'Git',k:'Version control',i:'git-plain'},
+{n:'GitHub',k:'Code hosting',i:'github-original'},
+{n:'VS Code',k:'Code editor',i:'vscode-plain'},
+{n:'Figma',k:'UI design',i:'figma-plain'},
+{n:'Canva',k:'Graphics and layouts',i:'canva-original'}];
+const TOUR=[
 {n:'Data center fundamentals',i:'server'},
 {n:'Network and connectivity infrastructure',i:'network'},
 {n:'Business continuity and disaster recovery',i:'shield'},
 {n:'Agile software development',i:'cycle'},
 {n:'Low-code web development',i:'code'},
 {n:'Professional conduct in an industry setting',i:'case'}];
-$('#skCount').innerHTML=`${SKILLS.length}<small>skills gained</small>`;
-const chipList=(arr,hide)=>`<ul${hide?' aria-hidden="true"':''}>${arr.map((s,k)=>`<li class="chip${k>=SKILLS.length?' d" aria-hidden="true':''}"><i><svg class="ic"><use href="#i-${s.i}"/></svg></i>${esc(s.n)}</li>`).join('')}</ul>`;
-const rowHtml=(arr,cls,label)=>{const twice=arr.concat(arr);return `<div class="row ${cls}"${label?` aria-label="${label}"`:' aria-hidden="true"'}>${chipList(twice)}${chipList(twice,1)}</div>`};
-const order2=[3,0,4,1,5,2].map(i=>SKILLS[i]);
-$('#mq').innerHTML=rowHtml(SKILLS,'lt','Skills')+rowHtml(order2,'rt');
+$('#skCount').innerHTML=`${LANGS.length+TOOLS.length}<small>languages and tools</small>`;
+const card=(s,dup)=>`<li class="tc${dup?' d" aria-hidden="true':''}"><i class="devicon-${s.i} colored" aria-hidden="true"></i><span><b>${esc(s.n)}</b><small>${esc(s.k)}</small></span></li>`;
+const row=(arr,cls,label)=>{const half=arr.concat(arr);return `<div class="row ${cls}" role="group" aria-label="${label}"><ul>${half.map((s,k)=>card(s,k>=arr.length)).join('')}</ul><ul aria-hidden="true">${half.map(s=>card(s)).join('')}</ul></div>`};
+$('#mq').innerHTML=row(LANGS,'lt','Languages')+row(TOOLS,'rt','Tools and databases');
+$('#tourSk').innerHTML=TOUR.map(s=>`<li><svg class="ic"><use href="#i-${s.i}"/></svg>${esc(s.n)}</li>`).join('');
 
 /* photo viewer */
 let zoom=1,list=[],idx=0,back=null;const lb=$('#lb'),li=$('#lbImg'),stage=$('#stage');
