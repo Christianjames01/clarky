@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Educational tour portfolio</title>
-<meta name="claude:search" content="An academic portfolio journal built to look and work like a GitHub developer profile. Visitors switch between Overview, Portfolio Journal, Projects, Activities, Certificates and Reflections tabs, browse journal entries in a repository-style file explorer with a file tree and Markdown viewer, read a README, scroll a contribution heatmap, filter an activity timeline and zoom into photos and a certificate. Looks like GitHub's light and dark interface with thin gray borders, underline tabs, topic tags and green buttons.">
-<meta name="description" content="Clark T. Fecundo's BSIT portfolio journal: a GitHub-style record of academic activities, including the CET educational tour to PLDT Vitro Inc. and Jairosoft Inc. on November 25, 2026.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f0f6fc'%3ECF%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A monochrome, editorial portfolio for a BSIT student with an interactive 3D hero: a faceted solid in a wireframe lattice with orbiting cubes that follows the mouse. Visitors scroll through numbered sections (about, skills, AI tools, selected work, activity graph), open a project as a case study, browse a journal of notes and photos in a file explorer with a Markdown viewer, filter a timeline of activities and zoom into photos and a certificate. Black and white with a floating pill navigation, large tight headlines, soft cards that tilt on hover and smooth page transitions.">
+<meta name="description" content="Clark T. Fecundo's BSIT portfolio: a 3rd year IT student at Holy Cross of Davao College, with a journal of academic activities including the CET educational tour to PLDT Vitro Inc. and Jairosoft Inc. on November 25, 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f0f6fc'%3ECF%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/app.css">
@@ -14,10 +17,11 @@
 </head>
 <body>
 
-<header class="hd"><div class="ctr">
-<button type="button" class="btn btn-icon menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
-<a class="who" href="#overview"><img src="photos/portrait.jpg" alt=""><span>Clark T. Fecundo</span></a>
-<span class="grow"></span>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="hd"><div class="hd-in">
+<a class="logo" href="#overview" aria-label="Clark T. Fecundo, home"><span class="mark" aria-hidden="true">CF</span><span class="bn">Clark T. Fecundo</span></a>
+<nav class="nav" aria-label="Sections"><ul id="tabs"></ul><span class="ind" id="ind" aria-hidden="true"></span></nav>
+<div class="hd-r">
 <div class="srch" id="srch">
 <div class="inp-icon"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
 <label class="sr" for="q">Search journal entries</label>
@@ -26,18 +30,18 @@
 <div class="srch-res" id="sres" role="listbox" aria-label="Search results"></div>
 </div>
 <button type="button" class="btn btn-icon" id="theme" aria-label="Theme"></button>
-</div></header>
-
-<nav class="tabs" aria-label="Portfolio sections"><div class="ctr"><ul id="tabs"></ul></div></nav>
+<button type="button" class="btn btn-icon menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
+</div></div></header>
 
 <div id="app" tabindex="-1">
-<div class="ctr prof" aria-busy="true" aria-label="Loading">
-<div><div class="skel" style="aspect-ratio:1;border-radius:50%"></div><div class="skel" style="height:24px;margin-top:16px;width:70%"></div><div class="skel" style="height:16px;margin-top:8px;width:50%"></div></div>
-<div><div class="skel" style="height:320px"></div><div class="skel" style="height:120px;margin-top:24px"></div></div>
-</div>
+<div class="ctr" aria-busy="true" aria-label="Loading" style="padding-top:96px"><div class="skel" style="height:22px;width:40%"></div><div class="skel" style="height:96px;width:70%;margin-top:20px"></div><div class="skel" style="height:18px;width:55%;margin-top:24px"></div></div>
 </div>
 
-<footer class="ft"><div class="ctr"><span>© 2026 Clark T. Fecundo · BSIT, Holy Cross of Davao College</span><span>Portfolio journal · Davao City, Philippines</span></div></footer>
+<footer class="ft"><div class="ctr">
+<p class="ft-big" aria-hidden="true">Clark T. Fecundo</p>
+<div class="ft-row"><span>© 2026 Clark T. Fecundo · BSIT, Holy Cross of Davao College</span><span>Davao City, Philippines</span><button type="button" class="btn btn-inv" id="toTop">Back to top</button></div>
+</div></footer>
+<div class="grain" aria-hidden="true"></div>
 
 <aside class="drawer" id="drawer" aria-label="Navigation">
 <div class="top"><b>Clark T. Fecundo</b><button type="button" class="btn btn-icon btn-inv" id="dclose" aria-label="Close navigation"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg></button></div>
@@ -62,6 +66,7 @@
 <script src="js/icons.js"></script>
 <script src="js/data.js"></script>
 <script src="js/markdown.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/app.js"></script>
 <script>

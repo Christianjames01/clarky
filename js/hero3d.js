@@ -83,7 +83,9 @@ function build(host, nodes) {
     // back the camera off until the orbit (radius ~2.6) fits the frame's width
     camera.position.z = Math.max(8.6, 2.9 / (Math.tan(16 * Math.PI / 180) * camera.aspect));
     camera.updateProjectionMatrix();
+    const hs = host.closest('.hero'); heroH = (hs && hs.offsetHeight) || h;
   }
+  let heroH = 1;
   size();
 
   // pointer parallax (desktop) — target values eased toward each frame
@@ -98,7 +100,9 @@ function build(host, nodes) {
     px += (tx - px) * 0.05; py += (ty - py) * 0.05;
     root.rotation.y = t * 0.12 + px * 0.35;
     root.rotation.x = py * 0.22;
-    tilt.position.y = Math.sin(t * 0.9) * 0.1;
+    const sc = Math.min(1, scrollY / heroH); // scroll depth: sink and shrink as the hero leaves
+    tilt.position.y = Math.sin(t * 0.9) * 0.1 - sc * 0.9;
+    root.scale.setScalar(1 - sc * 0.18);
     core.rotation.set(t * 0.25, t * 0.33, 0);
     cage.rotation.set(-t * 0.06, t * 0.08, 0);
     orbit.rotation.z = 0.35 + t * 0.18;

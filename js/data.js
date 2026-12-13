@@ -117,7 +117,7 @@ In my three years in IT, I've studied programming, networking, databases and sys
 
 const J = (o) => Object.assign({ type: 'file', updated: '2026-12-13' }, o);
 
-const JOURNAL = { type: 'dir', name: 'portfolio-journal', updated: '2026-12-13', msg: 'Restyle portfolio as a GitHub-style journal', children: [
+const JOURNAL = { type: 'dir', name: 'portfolio-journal', updated: '2026-12-13', msg: 'Redesign the portfolio with 3D and motion', children: [
   { type: 'dir', name: 'educational-tour-2026', updated: '2026-12-13', msg: 'Add notes, photos and reflection from the CET educational tour', children: [
     { type: 'dir', name: 'photos', updated: '2026-12-13', msg: 'Add tour photos with captions', children: [
       J({ name: 'vitro-lobby.jpg', kind: 'img', photo: 'vitro-lobby.jpg', msg: 'Add photo from the Vitro Davao lobby' }),
@@ -256,7 +256,7 @@ Going in, I wanted to see how the topics we study in class, like networking, sys
   ]},
   J({ name: 'about-me.md', kind: 'md', msg: 'Add about me, interests and career goals',
     meta: { title: 'About me', date: '2026-12-13', subject: 'Portfolio', category: 'Profile', term: TERM }, md: '# About me\n\n' + ABOUT_MD.replace('## About me\n\n', '') }),
-  J({ name: 'README.md', kind: 'md', msg: 'Restyle portfolio as a GitHub-style journal',
+  J({ name: 'README.md', kind: 'md', msg: 'Redesign the portfolio with 3D and motion',
     meta: { title: 'portfolio-journal', date: '2026-12-13', subject: 'Portfolio', category: 'Overview', term: TERM },
     md: `# portfolio-journal
 
@@ -308,7 +308,10 @@ const PROJECTS = [
       ['b42a61e', '2026-12-13', 'Skills: language and tool logos in scrolling rows, tour skills below'],
       ['e334ebb', '2026-12-13', 'Add AI tools section (ChatGPT, Claude, Gemini)'],
       ['4198137', '2026-12-13', 'Restyle portfolio with a GitHub-inspired theme'],
-      ['2445cd5', '2026-12-13', 'Rebuild as a GitHub-style portfolio journal']
+      ['2445cd5', '2026-12-13', 'Rebuild as a GitHub-style portfolio journal'],
+      ['4e5dc1a', '2026-12-13', 'Add latest commit to project history'],
+      ['d8d0446', '2026-12-13', 'Remove GitHub username and repository links from the site'],
+      ['a824794', '2026-12-13', 'Preview: 3D hero on the Overview page']
     ],
     md: `# clarky
 
@@ -320,12 +323,13 @@ Source code of this portfolio journal website.
 
 - Document the CET educational tour in one place: notes, photos, reflection and certificate
 - Present my skills and the tools I use
-- Make the journal feel like browsing a developer's repository
+- Make the journal easy to browse, like a well-kept folder of notes
 
 ## Features
 
-- Profile overview with a README, pinned repositories and a contribution graph built from my real activity records
+- Home page with an interactive 3D hero, an about section, skills, selected work and an activity graph built from my real activity records
 - Portfolio journal organized into folders and Markdown entries, with a file tree, breadcrumbs, search and filters
+- Motion throughout: scroll reveals, page transitions, hover tilt on cards and magnetic buttons, all switched off when a visitor prefers reduced motion
 - Activity timeline with filters by semester, subject and type
 - Photo and certificate viewer with zoom and descriptions
 - Light and dark themes, and a layout that works on phones
@@ -333,6 +337,8 @@ Source code of this portfolio journal website.
 ## Technologies
 
 - HTML, CSS and JavaScript with no framework or build step
+- Three.js for the 3D hero, loaded only on the home page, with a static drawing when WebGL is unavailable
+- Inter and JetBrains Mono for type
 - Devicon for language and tool logos
 - Octicons for interface icons
 
