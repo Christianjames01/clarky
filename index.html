@@ -4,499 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Educational tour portfolio</title>
-<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour, styled like a GitHub profile. The visitor scrolls through a profile header with the student's photo and details, a README-style about-me box, an about-the-tour section with company visits, a photo gallery where each photo opens full screen with zoom and a description, a skills section with two rows of language and tool logos scrolling in opposite directions, an AI tools section with three cards, a closing reflection and a certificate with zoom. Looks like GitHub's light and dark themes, with underline tabs, bordered boxes, topic tags and green buttons.">
-<meta name="description" content="Clark T. Fecundo's BSIT educational tour portfolio: visits to PLDT Vitro Inc. and Jairosoft Inc. in Davao City, November 25, 2026.">
+<meta name="claude:search" content="An academic portfolio journal built to look and work like a GitHub developer profile. Visitors switch between Overview, Portfolio Journal, Projects, Activities, Certificates and Reflections tabs, browse journal entries in a repository-style file explorer with a file tree and Markdown viewer, read a README, scroll a contribution heatmap, filter an activity timeline and zoom into photos and a certificate. Looks like GitHub's light and dark interface with thin gray borders, underline tabs, topic tags and green buttons.">
+<meta name="description" content="Clark T. Fecundo's BSIT portfolio journal: a GitHub-style record of academic activities, including the CET educational tour to PLDT Vitro Inc. and Jairosoft Inc. on November 25, 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f0f6fc'%3ECF%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1117);--sub:light-dark(#f6f8fa,#151b23);--inset:light-dark(#f6f8fa,#010409);
---ink:light-dark(#1f2328,#f0f6fc);--mute:light-dark(#59636e,#9198a1);
---line:light-dark(#d1d9e0,#3d444d);--line2:light-dark(#d1d9e0b3,#3d444db3);
---acc:light-dark(#0969da,#4493f8);--ok:light-dark(#1f883d,#238636);--okh:light-dark(#1c8139,#29903b);--okfg:light-dark(#1a7f37,#3fb950);
---topic:light-dark(#ddf4ff,#388bfd1a);--btn:light-dark(#f6f8fa,#212830);--btnh:light-dark(#eff2f5,#262c36);
---hl:#fd8c73;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;--disp:"Mona Sans",var(--sans)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.2;margin:0}
-h2{font-size:clamp(26px,3.6vw,32px);padding-bottom:.3em;border-bottom:1px solid var(--line2)}
-a{color:var(--acc)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-section{padding:64px 0}
-.lab{font-size:14px;color:var(--mute);margin:0 0 8px}
-.lede{max-width:66ch;margin:16px 0 0;color:var(--mute)}
-.box{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
-.box-hd{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
-.box-hd .ic{color:var(--mute)}
-.topic{display:inline-flex;align-items:center;gap:6px;padding:0 10px;line-height:22px;border-radius:2em;background:var(--topic);color:var(--acc);font-size:12px;font-weight:500;white-space:nowrap}
-.topic .ic{width:14px;height:14px}
-button,.btn{font:500 14px/1 var(--sans);min-height:40px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background .15s}
-button:hover,.btn:hover{background:var(--btnh)}
-.btn.pri{background:var(--ok);border-color:#1f232826;color:#fff}
-.btn.pri:hover{background:var(--okh)}
-button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/></symbol>
-<symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
-<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
-<symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></symbol>
-<symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M8 11h6"/></symbol>
-<symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
-<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
-<symbol id="i-case" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-<symbol id="b-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
-<symbol id="b-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
-<linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4796e3"/><stop offset=".55" stop-color="#9177c7"/><stop offset="1" stop-color="#ca6673"/></linearGradient>
-<symbol id="b-gemini" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
-<symbol id="i-bldg" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
-</svg>
-<style>
-.nav{position:sticky;top:0;z-index:10;background:var(--inset);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
-.me{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;flex:none;border-radius:6px}
-.me img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 1px var(--line)}
-.me b{display:block;font-size:14px;font-weight:600;line-height:1.25}
-.me small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
-.menu{display:flex;align-items:stretch;list-style:none;margin:0;padding:0;align-self:stretch}
-.menu a{display:flex;align-items:center;height:100%;padding:0 2px;color:var(--ink);text-decoration:none;font-size:14px;position:relative;white-space:nowrap}
-.menu a span{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;transition:background .15s}
-.menu a:hover span{background:var(--btnh)}
-.menu .ic{color:var(--mute)}
-.menu a::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:6px;background:var(--hl);opacity:0;transition:opacity .2s}
-.menu a.on{font-weight:600}
-.menu a.on::after{opacity:1}
-.menu a.on .ic{color:var(--ink)}
-.tog{display:none;min-height:36px;padding:0 12px}
-.tog .x{display:none}.nav.open .tog .x{display:block}.nav.open .tog .m{display:none}
-@media(max-width:1180px){
-.tog{display:inline-flex}
-.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 16px 32px -16px #01040966;padding:8px 16px 12px}
-.nav.open .menu{display:flex}
-.menu a{height:48px;padding:0;font-size:15px}
-.menu a span{flex:1;padding:10px 12px}
-.menu a::after{left:0;right:auto;top:12px;bottom:12px;width:3px;height:auto}
-}
-@media(max-width:420px){.me small{display:none}}
-</style>
-<nav class="nav" id="nav" aria-label="Sections"><div class="wrap">
-<a class="me" href="#home"><img src="photos/portrait.jpg" alt=""><span><b>Clark T. Fecundo</b><small>BSIT · Educational tour 2026</small></span></a>
-<button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="menu"><svg class="ic m"><use href="#i-menu"/></svg><svg class="ic x"><use href="#i-x"/></svg>Menu</button>
-<ul class="menu" id="menu">
-<li><a href="#me"><span><svg class="ic"><use href="#i-user"/></svg>About me</span></a></li>
-<li><a href="#about"><span><svg class="ic"><use href="#i-pin"/></svg>The tour</span></a></li>
-<li><a href="#gallery"><span><svg class="ic"><use href="#i-image"/></svg>Gallery</span></a></li>
-<li><a href="#skills"><span><svg class="ic"><use href="#i-layers"/></svg>Skills</span></a></li>
-<li><a href="#ai"><span><svg class="ic"><use href="#i-spark"/></svg>AI tools</span></a></li>
-<li><a href="#reflection"><span><svg class="ic"><use href="#i-pen"/></svg>Reflection</span></a></li>
-<li><a href="#certs"><span><svg class="ic"><use href="#i-award"/></svg>Certificate</span></a></li>
-</ul>
-</div></nav>
-
-<style>
-.hero{padding:56px 0;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:center}
-.avw{position:relative}
-.av{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 1px var(--line)}
-.status{position:absolute;left:4%;bottom:6%;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:2em;background:var(--bg);border:1px solid var(--line);font-size:13px;box-shadow:0 6px 16px -8px #01040966}
-.status .ic{color:var(--okfg)}
-.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.02em}
-.handle{font-size:20px;font-weight:300;color:var(--mute);margin:6px 0 18px}
-.bio{font-size:17px;max-width:56ch;margin:0 0 20px}
-.vc{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:14px}
-.vc li{display:flex;align-items:center;gap:8px}
-.vc .ic{color:var(--mute)}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){.hero{padding:32px 0}.hero .wrap{grid-template-columns:1fr;gap:24px}.avw{width:180px}.status{left:auto;right:-60px;bottom:4%}.vc{grid-template-columns:1fr}}
-</style>
-<header class="hero" id="home"><div class="wrap">
-<div class="avw"><img class="av" id="heroDef" src="photos/portrait.jpg" alt="Portrait of Clark T. Fecundo"><span class="status"><svg class="ic"><use href="#i-check"/></svg>Tour completed</span></div>
-<div>
-<p class="lab">BSIT educational tour portfolio</p>
-<h1>Clark T. Fecundo</h1>
-<p class="handle">3rd year BSIT · HCDC</p>
-<p class="bio">A 3rd year BS Information Technology student at Holy Cross of Davao College, documenting a day spent inside two of Davao City's technology companies.</p>
-<ul class="vc">
-<li><svg class="ic"><use href="#i-grad"/></svg>BS Information Technology, 3rd year</li>
-<li><svg class="ic"><use href="#i-bldg"/></svg>Holy Cross of Davao College</li>
-<li><svg class="ic"><use href="#i-pin"/></svg>Davao City, Philippines</li>
-<li><svg class="ic"><use href="#i-cal"/></svg>Toured on Nov 25, 2026</li>
-</ul>
-<div class="acts"><a class="btn pri" href="#about">Explore my journal<svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn" href="#certs"><svg class="ic"><use href="#i-award"/></svg>View certificate</a></div>
+<header class="hd"><div class="ctr">
+<button type="button" class="btn btn-icon menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
+<a class="who" href="#overview"><img src="photos/portrait.jpg" alt=""><span>Clark T. Fecundo</span></a>
+<span class="grow"></span>
+<div class="srch" id="srch">
+<div class="inp-icon"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+<label class="sr" for="q">Search journal entries</label>
+<input class="inp" id="q" type="search" placeholder="Search journal" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list"></div>
+<kbd>/</kbd>
+<div class="srch-res" id="sres" role="listbox" aria-label="Search results"></div>
 </div>
+<button type="button" class="btn btn-icon" id="theme" aria-label="Theme"></button>
 </div></header>
 
-<style>
-#me .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:start}
-#me h2{border:0;padding:0}
-.idc{margin-top:24px}
-.idc div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
-.idc div:first-child{border-top:0}.idc span{color:var(--mute)}.idc b{font-weight:600;text-align:right}
-.readme .bd{padding:24px 28px}
-.readme p{margin:0 0 16px;max-width:66ch}
-.readme p:last-child{margin:0}
-.readme p:first-child{font-family:var(--disp);font-size:22px;font-weight:600;line-height:1.35}
-@media(max-width:760px){#me .wrap{grid-template-columns:1fr;gap:24px}.readme .bd{padding:20px}.readme p:first-child{font-size:19px}}
-</style>
-<section id="me"><div class="wrap">
-<div class="rv">
-<p class="lab">About me</p>
-<h2>Hi, I'm Clark.</h2>
-<div class="box idc">
-<div><span>Program</span><b>BS Information Technology</b></div>
-<div><span>Year level</span><b>3rd year</b></div>
-<div><span>School</span><b>Holy Cross of Davao College</b></div>
-<div><span>Department</span><b>College of Engineering and Technology</b></div>
-<div><span>Based in</span><b>Davao City</b></div>
-</div>
-</div>
-<div class="box readme rv">
-<div class="box-hd"><svg class="ic"><use href="#i-book"/></svg>README.md</div>
-<div class="bd">
-<p>I'm Clark T. Fecundo, a 3rd year BS Information Technology student at Holy Cross of Davao College in Davao City.</p>
-<p>In my three years in IT, I've studied programming, networking, databases and systems, and I enjoy seeing how those pieces fit together to make technology that people rely on every day. I learn best by doing: building projects, troubleshooting problems and figuring out how things work under the hood.</p>
-<p>This portfolio documents our College of Engineering and Technology educational tour in Davao City, where I got to see the IT industry up close. It's a record of what I saw, what I learned and how the experience shaped the kind of IT professional I want to become.</p>
-</div>
-</div>
-</div></section>
+<nav class="tabs" aria-label="Portfolio sections"><div class="ctr"><ul id="tabs"></ul></div></nav>
 
-<style>
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 32px}
-.facts div{padding:16px 20px;border-left:1px solid var(--line)}
-.facts div:first-child{border-left:0}
-.facts span{display:block;font-size:13px;color:var(--mute)}
-.facts b{display:block;font:600 clamp(16px,1.8vw,20px)/1.25 var(--disp);margin-top:2px}
-.intro{max-width:70ch;font-size:17px;margin:0}
-.cos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
-.co{display:flex;flex-direction:column}
-.cimg{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
-.co .bd{padding:20px 24px 24px}
-.co h3{font-size:24px;margin:10px 0 2px}
-.co .kind{color:var(--mute);font-size:14px;margin:0}
-.co dl{margin:0}.co dt{font-size:14px;font-weight:600;margin-top:18px}.co dd{margin:4px 0 0;color:var(--ink)}
-@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.cos{grid-template-columns:1fr}}
-</style>
-<section id="about" style="padding-top:0"><div class="wrap">
-<p class="lab">About the tour</p>
-<h2>A day inside Davao's IT industry</h2>
-<div class="box facts">
-<div><span>Date</span><b>Nov 25, 2026</b></div>
-<div><span>Destination</span><b>Davao City</b></div>
-<div><span>Companies</span><b>2 visits</b></div>
-<div><span>Organized by</span><b>World of Adventures Travel and Tours</b></div>
+<div id="app" tabindex="-1">
+<div class="ctr prof" aria-busy="true" aria-label="Loading">
+<div><div class="skel" style="aspect-ratio:1;border-radius:50%"></div><div class="skel" style="height:24px;margin-top:16px;width:70%"></div><div class="skel" style="height:16px;margin-top:8px;width:50%"></div></div>
+<div><div class="skel" style="height:320px"></div><div class="skel" style="height:120px;margin-top:24px"></div></div>
 </div>
-<p class="intro">On November 25, 2026, I joined the College of Engineering and Technology educational tour with my fellow IT, ECE and CpE students from Holy Cross of Davao College. We visited PLDT Vitro Inc. and Jairosoft Inc., two companies that show two sides of the IT industry: the infrastructure that keeps data and connections running, and the software teams that build solutions on top of it. Going in, I wanted to see how the topics we study in class, like networking, systems and software development, actually look in a real workplace.</p>
-
-<div class="cos">
-<article class="box co rv"><img class="cimg" src="photos/vitro-lobby.jpg" alt="HCDC students at the Vitro Davao and ePLDT lobby" loading="lazy"><div class="bd"><span class="topic"><svg class="ic"><use href="#i-pin"/></svg>Poblacion District, Davao City</span><h3>PLDT Vitro Inc.</h3><p class="kind">Data center and infrastructure</p><dl>
-<dt>About the company</dt><dd>VITRO Inc. is the data center company of the PLDT Group under ePLDT. Its Davao facility, at the PLDT Ponciano Exchange building on C. Bangoy Street, opened in 2017 as the first data center in Mindanao. It provides hosting, colocation and business continuity services, and it sits beside a cable landing station that connects Mindanao to PLDT's international gateways.</dd>
-<dt>What stood out</dt><dd>Our group was welcomed at the Vitro Davao lobby, and we joined a session at the PLDT InnoLab. It made concepts like uptime, redundancy and data security feel real: a facility like this is built around keeping servers cool, powered, protected and connected at all times, with features such as hot-aisle and cold-aisle cooling, layered physical security and a gas-based fire suppression system.</dd>
-<dt>My reflection</dt><dd>This visit showed me that behind every app and website is physical infrastructure that someone has to design, monitor and protect. It made me appreciate networking and system administration more, and it opened my eyes to data center work as a possible career path for IT graduates here in Davao.</dd>
-</dl></div></article>
-<article class="box co rv"><img class="cimg" src="photos/jairosoft-building.jpg" alt="Jairosoft and Jairo Institute of Technology building" loading="lazy" style="object-position:50% 45%"><div class="bd"><span class="topic"><svg class="ic"><use href="#i-pin"/></svg>Buhangin, Davao City</span><h3>Jairosoft Inc.</h3><p class="kind">Software development and training</p><dl>
-<dt>About the company</dt><dd>Jairosoft Inc. is a Davao-based technology company that builds software solutions for businesses using Agile methods. Its building in Buhangin also houses the Jairo Institute of Technology, which offers TESDA-accredited programs such as Computer Servicing NCII and web development with Bubble.io, a low-code platform.</dd>
-<dt>What stood out</dt><dd>Seeing a software company and a training institute under one roof showed me how closely the industry and education can work together. It highlighted the skills companies look for in developers today, from teamwork and project management to newer tools like low-code platforms.</dd>
-<dt>My reflection</dt><dd>Jairosoft made software development feel closer and more achievable. A company like this, right here in Davao, building software for real clients, reminded me that I don't need to leave the city to grow in the IT field. It motivated me to keep improving my own projects and coding skills.</dd>
-</dl></div></article>
 </div>
 
-</div></section>
+<footer class="ft"><div class="ctr"><span>© 2026 Clark T. Fecundo · BSIT, Holy Cross of Davao College</span><span>Portfolio journal · Davao City, Philippines</span></div></footer>
 
-<style>
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:28px}
-.gal figure{margin:0;grid-column:span 2}
-.gal figure.w{grid-column:span 3}
-.gal button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;min-height:0;background:var(--sub)}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s ease}
-.gal button:hover img{transform:scale(1.03)}
-.gal figure:not(.w) img{aspect-ratio:3/4}
-.gal figcaption{font-size:14px;color:var(--mute);padding:8px 2px 0}
-@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure{grid-column:span 1}.gal figure.w{grid-column:span 2}}
-</style>
-<section id="gallery" style="padding-top:0"><div class="wrap">
-<p class="lab">Photo documentation</p>
-<h2>On the tour</h2>
-<div class="gal" id="gal"></div>
-</div></section>
+<aside class="drawer" id="drawer" aria-label="Navigation">
+<div class="top"><b>Clark T. Fecundo</b><button type="button" class="btn btn-icon btn-inv" id="dclose" aria-label="Close navigation"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg></button></div>
+<ul id="dtabs"></ul>
+</aside>
+<div class="scrim" id="scrim"></div>
 
-<style>
-#skills{background:var(--sub);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
-#skills .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-#skills .head>div{flex:1 1 520px}
-#skills .count{font:800 clamp(40px,6vw,60px)/1 var(--disp);margin:0}
-#skills .count small{display:block;font:500 13px var(--sans);color:var(--mute);margin-top:6px}
-.mq{margin-top:36px;display:grid;gap:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.row{display:flex;width:max-content;animation:mq 50s linear infinite}
-.row.rt{animation-direction:reverse}
-.mq:hover .row{animation-play-state:paused}
-.row ul{display:flex;gap:16px;list-style:none;margin:0;padding:0 16px 0 0}
-.tc{display:flex;align-items:center;gap:14px;white-space:nowrap;border-radius:12px;padding:10px 22px 10px 10px;background:var(--bg);border:1px solid var(--line)}
-.tc i{display:grid;place-items:center;width:48px;height:48px;border-radius:8px;background:#ffffff;box-shadow:inset 0 0 0 1px #d1d9e0;font-size:28px}
-.tc b{display:block;font:600 17px/1.2 var(--disp)}
-.tc small{display:block;font-size:13px;color:var(--mute)}
-@keyframes mq{to{transform:translateX(-50%)}}
-.tour{margin-top:40px}
-.tour ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:10px 0 0;padding:0}
-@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none;padding:0 24px;max-width:1180px;margin-inline:auto}.row{width:auto;animation:none}.row ul{flex-wrap:wrap;padding:0}.row ul[aria-hidden],.tc.d{display:none}}
-</style>
-<section id="skills">
-<div class="wrap head">
-<div>
-<p class="lab">Skills</p>
-<h2>Languages and tools I work with</h2>
-<p class="lede">The technologies I've learned and used in my BSIT courses and projects, from building web pages to managing databases and code.</p>
-</div>
-<p class="count" id="skCount"></p>
-</div>
-<div class="mq" id="mq"></div>
-<div class="wrap tour">
-<p class="lab">Added from the educational tour</p>
-<ul id="tourSk"></ul>
-</div>
-</section>
+<div class="tip" id="tip" role="tooltip"></div>
 
-<style>
-#ai .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
-.ai{padding:24px;display:flex;flex-direction:column;gap:12px}
-.ai .hd{display:flex;align-items:center;gap:14px}
-.ai .lg{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none}
-.ai .lg svg{width:28px;height:28px;fill:currentColor}
-.ai h3{font-size:22px}
-.ai a{display:inline-flex;align-items:center;gap:6px;font-size:14px;text-decoration:none}
-.ai a:hover{text-decoration:underline}
-.ai a .ic{width:14px;height:14px}
-.ai p{margin:0}
-.ai .lab{margin:6px 0 0;font-size:13px}
-.ai.gpt .lg{background:#0d0d0d;color:#fff}
-.ai.cl .lg{background:#f5ece6;color:#d97757}
-.ai.gm .lg{background:#eef0fb}
-.ai.gm .lg svg{fill:url(#gem)}
-#ai .note{display:flex;gap:10px;align-items:flex-start;margin:24px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:var(--sub);font-size:14px;max-width:none}
-#ai .note .ic{color:var(--acc);margin-top:3px}
-@media(max-width:900px){#ai .grid3{grid-template-columns:1fr}}
-</style>
-<section id="ai"><div class="wrap">
-<p class="lab">AI tools</p>
-<h2>AI websites that helped me a lot</h2>
-<p class="lede">These AI assistants helped me learn faster during my BSIT studies and while putting this portfolio together.</p>
-<div class="grid3">
-<article class="box ai gpt rv"><div class="hd"><span class="lg"><svg aria-hidden="true"><use href="#b-openai"/></svg></span><div><h3>ChatGPT</h3><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com<svg class="ic"><use href="#i-ext"/></svg></a></div></div><p class="lab">Helped me with</p><p>Explaining programming concepts in simpler words, and helping me find what was wrong when my code would not run.</p></article>
-<article class="box ai cl rv"><div class="hd"><span class="lg"><svg aria-hidden="true"><use href="#b-claude"/></svg></span><div><h3>Claude</h3><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai<svg class="ic"><use href="#i-ext"/></svg></a></div></div><p class="lab">Helped me with</p><p>Planning and building this portfolio website, and reviewing my writing so my reflections read clearly.</p></article>
-<article class="box ai gm rv"><div class="hd"><span class="lg"><svg aria-hidden="true"><use href="#b-gemini"/></svg></span><div><h3>Gemini</h3><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com<svg class="ic"><use href="#i-ext"/></svg></a></div></div><p class="lab">Helped me with</p><p>Quick research on topics and companies, like reading up on PLDT Vitro and Jairosoft for the tour.</p></article>
-</div>
-<p class="note"><svg class="ic"><use href="#i-info"/></svg>I use AI as a study partner: to understand, check and improve my own work, not to replace it.</p>
-</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT">
+<div class="stwrap"><div class="stage" id="stage"><img id="lbImg" alt=""></div>
+<button type="button" class="btn arr l" id="aP" aria-label="Previous image"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.78 12.78a.75.75 0 0 1-1.06 0L4.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L6.06 8l3.72 3.72a.75.75 0 0 1 0 1.06Z"/></svg></button>
+<button type="button" class="btn arr r" id="aN" aria-label="Next image"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg></button></div>
+<div class="side">
+<div class="top"><span class="ct" id="lbCnt"></span><button type="button" class="btn" id="lbX">Close</button></div>
+<span class="topic" id="lbTag"></span><h3 id="lbT"></h3><p class="ds" id="lbD"></p>
+<div class="zm"><button type="button" class="btn btn-icon" id="zo" aria-label="Zoom out">−</button><span id="zv">Fit</span><button type="button" class="btn btn-icon" id="zi" aria-label="Zoom in">+</button><button type="button" class="btn" id="zf">Fit to screen</button></div>
+<p class="hint">Click the image to zoom in on that spot. Use the arrow keys or swipe to move between images.</p>
+<div class="nv"><button type="button" class="btn" id="lbP">Previous</button><button type="button" class="btn" id="lbN">Next</button></div>
+</div></div>
 
-<style>
-#reflection{border-top:1px solid var(--line)}
-#reflection .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
-.quote{margin:16px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(--line);font:600 clamp(24px,3.2vw,32px)/1.25 var(--disp);color:var(--mute)}
-.refl p{margin:0 0 16px;font-size:17px;max-width:64ch}
-.take{list-style:none;padding:0;margin:24px 0 0}
-.take li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
-.take li:first-child{border-top:0}
-.take .ic{width:20px;height:20px;color:var(--okfg);margin-top:2px}
-@media(max-width:760px){#reflection .wrap{grid-template-columns:1fr;gap:20px}}
-</style>
-<section id="reflection"><div class="wrap">
-<div class="rv">
-<p class="lab">Final reflection</p>
-<h2>What the tour taught me</h2>
-<p class="quote">I don't need to leave Davao to grow in the IT field.</p>
-</div>
-<div class="refl rv">
-<p>Before the tour, networking, systems and software development were mostly topics in lectures and lab activities. Walking through PLDT Vitro and Jairosoft showed me how those topics fit together in real work: one company keeps the infrastructure running every hour of the day, and the other builds software for clients on top of it.</p>
-<p>The tour also changed how I see my own path. There are real careers here in Davao, in data centers, in software teams and in training, and the skills they ask for are ones I can start building now as a student.</p>
-<ul class="take box">
-<li><svg class="ic"><use href="#i-check"/></svg><span>Behind every app and website is physical infrastructure that has to be designed, monitored and protected.</span></li>
-<li><svg class="ic"><use href="#i-check"/></svg><span>Industry and education work closely together, and companies value teamwork and willingness to learn new tools.</span></li>
-<li><svg class="ic"><use href="#i-check"/></svg><span>I want to keep improving my own projects and coding skills so I am ready for internships and work after graduation.</span></li>
-</ul>
-</div>
-</div></section>
-
-<style>
-#certs{background:var(--sub);border-top:1px solid var(--line)}
-.grid{margin-top:28px}
-.cert.main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-.cert .im{aspect-ratio:4/3;background:#fff;cursor:zoom-in;display:block;width:100%;border:0;border-right:1px solid var(--line);padding:0;border-radius:0;min-height:0}
-.cert img{width:100%;height:100%;object-fit:contain;display:block}
-.cert .cap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px;gap:8px}
-.cert h3{font-size:24px}
-.cert dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px}
-.cert dt{color:var(--mute)}.cert dd{margin:0;font-weight:500}
-@media(max-width:760px){.cert.main{grid-template-columns:1fr}.cert .im{border-right:0;border-bottom:1px solid var(--line)}}
-.lb{position:fixed;inset:0;background:#010409;z-index:20;display:none;grid-template-columns:minmax(0,1fr) 360px;color:#f0f6fc;color-scheme:dark}
-.lb.on{display:grid}
-.lb .stage{position:relative;overflow:auto;min-height:0;display:grid;padding:12px;overscroll-behavior:contain}
-.lb .stage img{display:block;margin:auto;max-width:none;cursor:zoom-in;user-select:none;-webkit-user-drag:none;transition:opacity .25s}
-.lb.z .stage img{cursor:zoom-out}
-.lb .stage img.ld{opacity:0}
-.lb .side{background:#0d1117;border-left:1px solid #3d444d;display:flex;flex-direction:column;padding:20px 22px;gap:14px;overflow:auto}
-.lb .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.lb .cnt{font-size:13px;color:#9198a1}
-.lb button{color:#f0f6fc;border-color:#3d444d;background:#212830}
-.lb button:hover{background:#262c36}
-.lb h3{font-size:22px;line-height:1.2}
-.lb .tg{align-self:flex-start;background:#388bfd1a;color:#4493f8}
-.lb .ds{margin:0;color:#d1d7e0;font-size:15px;line-height:1.6}
-.lb .zm{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid #3d444d;flex-wrap:wrap}
-.lb .zm button[aria-label]{width:40px;padding:0;justify-content:center}
-.lb .zm span{font-size:13px;color:#9198a1;min-width:44px;text-align:center}
-.lb .nv{display:flex;gap:8px}.lb .nv button{flex:1;justify-content:center}
-.lb .hint{font-size:12px;color:#9198a1;margin:0}
-.lb .arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;justify-content:center;background:#0d1117cc;z-index:1}
-.lb .arr .ic{width:20px;height:20px}
-.lb .arr.l{left:12px}.lb .arr.r{right:12px}
-.lb .stwrap{position:relative;min-height:0;display:grid}
-@media(max-width:860px){.lb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.lb .side{border-left:0;border-top:1px solid #3d444d;max-height:44vh;padding:14px 16px;gap:10px}.lb h3{font-size:19px}.lb .arr{display:none}}
-</style>
-<section id="certs"><div class="wrap">
-<p class="lab">Certificates and documents</p>
-<h2>Proof of completion</h2>
-<div class="grid" id="certGrid"></div>
-</div></section>
-
-<style>
-footer{border-top:1px solid var(--line);padding:32px 0;font-size:12px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-footer .ic{width:14px;height:14px}
-footer span{display:inline-flex;align-items:center;gap:8px}
-#top{position:fixed;right:16px;bottom:16px;z-index:6;width:40px;padding:0;justify-content:center;box-shadow:0 8px 24px -8px #01040966;opacity:0;pointer-events:none;transition:opacity .2s,background .15s}
-#top.on{opacity:1;pointer-events:auto}
-@media print{nav,#top,.acts,.lb{display:none!important}.rv{opacity:1;transform:none}section{padding:28px 0}.co,.cert,figure{break-inside:avoid}html{scroll-behavior:auto}}
-</style>
-<footer><div class="wrap"><span>© 2026 Clark T. Fecundo · BSIT educational tour</span><span><svg class="ic"><use href="#i-pin"/></svg>Holy Cross of Davao College, Davao City</span></div></footer>
-<button type="button" id="top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="stwrap"><div class="stage" id="stage"><img id="lbImg" alt=""></div><button type="button" class="arr l" id="aP" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="arr r" id="aN" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button></div><div class="side"><div class="top"><span class="cnt" id="lbCnt"></span><button type="button" id="lbX"><svg class="ic"><use href="#i-x"/></svg>Close</button></div><span class="topic tg" id="lbTag"></span><h3 id="lbT"></h3><p class="ds" id="lbD"></p><div class="zm"><button type="button" id="zo" aria-label="Zoom out"><svg class="ic"><use href="#i-zout"/></svg></button><span id="zv">Fit</span><button type="button" id="zi" aria-label="Zoom in"><svg class="ic"><use href="#i-zin"/></svg></button><button type="button" id="zf"><svg class="ic"><use href="#i-fit"/></svg>Fit to screen</button></div><p class="hint">Click the photo to zoom in on that spot. Use the arrow keys or swipe to move between photos.</p><div class="nv"><button type="button" id="lbP"><svg class="ic"><use href="#i-left"/></svg>Previous</button><button type="button" id="lbN">Next<svg class="ic"><use href="#i-right"/></svg></button></div></div></div>
-
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/app.js"></script>
 <script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* skills: two rows scroll in opposite directions; each row is doubled so the loop is seamless */
-const LANGS=[
-{n:'HTML',k:'Page structure',i:'html5-plain'},
-{n:'CSS',k:'Styling and layout',i:'css3-plain'},
-{n:'JavaScript',k:'Web interactivity',i:'javascript-plain'},
-{n:'PHP',k:'Server-side web',i:'php-plain'},
-{n:'Python',k:'Programming',i:'python-plain'},
-{n:'Java',k:'Object-oriented programming',i:'java-plain'},
-{n:'C++',k:'Programming fundamentals',i:'cplusplus-plain'}];
-const TOOLS=[
-{n:'MySQL',k:'Databases',i:'mysql-original'},
-{n:'Bootstrap',k:'Responsive design',i:'bootstrap-plain'},
-{n:'Git',k:'Version control',i:'git-plain'},
-{n:'GitHub',k:'Code hosting',i:'github-original'},
-{n:'VS Code',k:'Code editor',i:'vscode-plain'},
-{n:'Figma',k:'UI design',i:'figma-plain'},
-{n:'Canva',k:'Graphics and layouts',i:'canva-original'}];
-const TOUR=[
-{n:'Data center fundamentals',i:'server'},
-{n:'Network and connectivity infrastructure',i:'network'},
-{n:'Business continuity and disaster recovery',i:'shield'},
-{n:'Agile software development',i:'cycle'},
-{n:'Low-code web development',i:'code'},
-{n:'Professional conduct in an industry setting',i:'case'}];
-$('#skCount').innerHTML=`${LANGS.length+TOOLS.length}<small>languages and tools</small>`;
-const card=(s,dup)=>`<li class="tc${dup?' d" aria-hidden="true':''}"><i class="devicon-${s.i} colored" aria-hidden="true"></i><span><b>${esc(s.n)}</b><small>${esc(s.k)}</small></span></li>`;
-const row=(arr,cls,label)=>{const half=arr.concat(arr);return `<div class="row ${cls}" role="group" aria-label="${label}"><ul>${half.map((s,k)=>card(s,k>=arr.length)).join('')}</ul><ul aria-hidden="true">${half.map(s=>card(s)).join('')}</ul></div>`};
-$('#mq').innerHTML=row(LANGS,'lt','Languages')+row(TOOLS,'rt','Tools and databases');
-$('#tourSk').innerHTML=TOUR.map(s=>`<li class="topic"><svg class="ic"><use href="#i-${s.i}"/></svg>${esc(s.n)}</li>`).join('');
-
-/* photo viewer */
-let zoom=1,list=[],idx=0,back=null;const lb=$('#lb'),li=$('#lbImg'),stage=$('#stage');
-function fit(){const nw=li.naturalWidth||1,nh=li.naturalHeight||1;return Math.min((stage.clientWidth-24)/nw,(stage.clientHeight-24)/nh,1.5)}
-function setZ(cx,cy){const f=fit(),w=li.naturalWidth*f*zoom,h=li.naturalHeight*f*zoom;
-const rx=cx==null?.5:(stage.scrollLeft+cx)/Math.max(stage.scrollWidth,1),ry=cy==null?.5:(stage.scrollTop+cy)/Math.max(stage.scrollHeight,1);
-li.style.width=w+'px';li.style.height=h+'px';lb.classList.toggle('z',zoom>1);$('#zv').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%';
-stage.scrollLeft=rx*stage.scrollWidth-(cx==null?stage.clientWidth/2:cx);stage.scrollTop=ry*stage.scrollHeight-(cy==null?stage.clientHeight/2:cy)}
-function show(){const it=list[idx];zoom=1;li.classList.add('ld');li.onload=()=>{setZ();li.classList.remove('ld')};li.src=it.src;li.alt=it.cap;
-$('#lbT').textContent=it.cap;$('#lbD').textContent=it.desc||'';$('#lbTag').textContent=it.tag||'';$('#lbTag').style.display=it.tag?'':'none';
-const multi=list.length>1;$('#lbCnt').textContent=multi?`Photo ${idx+1} of ${list.length}`:'';
-['#lbP','#lbN','#aP','#aN'].forEach(s=>$(s).style.display=multi?'':'none');if(li.complete&&li.naturalWidth){setZ();li.classList.remove('ld')}}
-function openLb(l,i){list=l;idx=i;back=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';show();$('#lbX').focus()}
-function closeLb(){lb.classList.remove('on');document.body.style.overflow='';if(back)back.focus()}
-const step=d=>{idx=(idx+d+list.length)%list.length;show()};
-['#lbP','#aP'].forEach(s=>$(s).addEventListener('click',()=>step(-1)));
-['#lbN','#aN'].forEach(s=>$(s).addEventListener('click',()=>step(1)));
-$('#zi').addEventListener('click',()=>{zoom=Math.min(4,zoom+.5);setZ()});
-$('#zo').addEventListener('click',()=>{zoom=Math.max(1,zoom-.5);setZ()});
-$('#zf').addEventListener('click',()=>{zoom=1;setZ()});
-li.addEventListener('click',e=>{const r=stage.getBoundingClientRect();zoom=zoom>1?1:2.5;setZ(e.clientX-r.left,e.clientY-r.top)});
-$('#lbX').addEventListener('click',closeLb);
-stage.addEventListener('click',e=>{if(e.target===stage)closeLb()});
-addEventListener('resize',()=>{if(lb.classList.contains('on'))setZ()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key==='+'||e.key==='='){zoom=Math.min(4,zoom+.5);setZ()}else if(e.key==='-'){zoom=Math.max(1,zoom-.5);setZ()}});
-let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
-stage.addEventListener('touchend',e=>{if(tx==null||zoom!==1)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
-
-/* certificate */
-const cert=[{src:'photos/certificate.jpg',cap:'Certificate of completion',tag:'Nov 25, 2026',desc:'My certificate of completion from World of Adventures Travel and Tours for the educational tour in Davao City on November 25, 2026. It lists the two companies we visited, PLDT Vitro Inc. in Poblacion District and Jairosoft Inc. in Buhangin, and is signed by our DOT-accredited tour guide and the WATT operations manager.'}];
-$('#certGrid').innerHTML=`<div class="box cert main"><button type="button" class="im" aria-label="Zoom certificate of completion"><img src="${cert[0].src}" alt="${esc(cert[0].cap)}"></button><div class="cap"><p class="lab" style="margin:0">Certificate</p><h3>Certificate of completion</h3><dl><dt>Awarded to</dt><dd>Clark T. Fecundo</dd><dt>Issued by</dt><dd>World of Adventures Travel and Tours</dd><dt>Date</dt><dd>November 25, 2026</dd><dt>Companies</dt><dd>PLDT Vitro Inc. · Jairosoft Inc.</dd></dl></div></div>`;
-$('#certGrid .im').addEventListener('click',()=>openLb(cert,0));
-
-/* gallery */
-const pics=[
-{src:'photos/jairosoft-group.jpg',cap:'With classmates outside Jairosoft',tag:'Jairosoft Inc. · Buhangin',w:0,desc:'A few of us from the HCDC tour group in front of the Jairosoft and JIT building, wearing our College of Engineering and Technology tour shirts and holding our HCDC learning journals.'},
-{src:'photos/jairosoft-building.jpg',cap:'Jairosoft and Jairo Institute of Technology',tag:'Jairosoft Inc. · Buhangin',w:0,desc:'The blue glass building in Buhangin is home to both Jairosoft Inc., a software company that builds solutions for businesses, and the Jairo Institute of Technology, which offers TESDA-accredited programs like Computer Servicing NCII and low-code web development.'},
-{src:'photos/journal.jpg',cap:'My HCDC learning journal',tag:'Tour notes',w:0,desc:'The Holy Cross of Davao College Learning Journal I carried during the tour, where I wrote down notes and reflections from each company visit.'},
-{src:'photos/vitro-lobby.jpg',cap:'Our group at the Vitro Davao lobby',tag:'PLDT Vitro Inc. · Poblacion',w:1,desc:'Our group at the Vitro Davao and ePLDT lobby. Vitro Davao is the PLDT Group\'s data center in the city, and when it opened in 2017 it became the first data center in Mindanao.'},
-{src:'photos/innolab.jpg',cap:'Session at PLDT InnoLab',tag:'PLDT Vitro Inc. · Poblacion',w:1,desc:'The whole tour group of IT, ECE and CpE students at the PLDT InnoLab, where we sat in on a session with the PLDT team during our visit.'}];
-$('#gal').innerHTML=pics.map((p,i)=>`<figure class="rv ${p.w?'w':''}"><button type="button" data-g="${i}" aria-label="View: ${esc(p.cap)}"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"></button><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
-$('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)openLb(pics,+b.dataset.g)});
-$('#heroDef').style.cursor='zoom-in';$('#heroDef').addEventListener('click',()=>openLb([{src:$('#heroDef').src,cap:'Clark T. Fecundo',tag:'3rd year BSIT',desc:'3rd year BS Information Technology student at Holy Cross of Davao College, Davao City.'}],0));
-document.querySelectorAll('.cimg').forEach(im=>{im.style.cursor='zoom-in';im.addEventListener('click',()=>{const i=pics.findIndex(p=>im.src.endsWith(p.src));if(i>=0)openLb(pics,i)})});
-
-/* active nav link, reveal, back to top */
-const nav=$('#nav'),tog=$('#tog'),navLinks=[...document.querySelectorAll('#menu a')];
-const setMenu=o=>{nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o)};
-tog.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
-navLinks.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);tog.focus()}});
-const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});
-navObs.observe($("#home"));navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)navObs.observe(s)});
-const revObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>revObs.observe(el));
-const topBtn=$('#top');
-addEventListener('scroll',()=>topBtn.classList.toggle('on',scrollY>700),{passive:true});
-topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
-
-}
+/* Swap the lightbox's text controls for Octicons once icons.js has loaded. */
+(function(){var I=window.PJ&&window.PJ.icon;if(!I)return;var set=function(id,html){var b=document.getElementById(id);if(b)b.innerHTML=html};
+set('zo',I('zoom-out'));set('zi',I('zoom-in'));set('zf',I('screen-full')+'Fit to screen');set('lbX',I('x')+'Close');set('lbP',I('chevron-left')+'Previous');set('lbN','Next'+I('chevron-right'));})();
 </script>
 </body>
 </html>
