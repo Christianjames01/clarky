@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Educational tour portfolio</title>
-<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery where each photo opens full screen with zoom and a description, a skills list, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
+<meta name="claude:search" content="A one-page scrollable student portfolio for an IT educational tour. The visitor scrolls through the student's name and photo, an about-me section, an about-the-tour section with company visits, a photo gallery where each photo opens full screen with zoom and a description, a skills section with two rows of skill pills scrolling in opposite directions, a closing reflection and a certificates gallery with zoom. Looks like a deep green editorial personal website, similar to a travel journal or student e-portfolio.">
 <meta name="description" content="Clark T. Fecundo's BSIT educational tour portfolio: visits to PLDT Vitro Inc. and Jairosoft Inc. in Davao City, November 25, 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300463c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e6f5c8'%3ECF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,12 @@ button:focus-visible,.btn:focus-visible,.btn:focus-within,a:focus-visible{outlin
 <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></symbol>
 <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M8 11h6"/></symbol>
 <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
 </svg>
 <style>
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -211,15 +217,34 @@ button:focus-visible,.btn:focus-visible,.btn:focus-within,a:focus-visible{outlin
 <style>
 #skills{background:var(--lime);color:#10251f}
 #skills .lab{color:#3d5a4f}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
-.chip{background:var(--g);color:#fff;border-radius:999px;padding:10px 18px;font-weight:500;display:flex;align-items:center;gap:8px}
+#skills{overflow:hidden}
+#skills .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+#skills .count{font:700 clamp(40px,6vw,64px)/1 "Inter Tight",sans-serif;color:var(--g)}
+#skills .count small{display:block;font:500 13px Inter,sans-serif;color:#3d5a4f;margin-top:6px;text-align:right}
+.mq{margin-top:36px;display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.row{display:flex;width:max-content;animation:mq var(--t,60s) linear infinite}
+.row.rt{animation-direction:reverse}
+.mq:hover .row{animation-play-state:paused}
+.row ul{display:flex;gap:14px;list-style:none;margin:0;padding:0 14px 0 0}
+.chip{display:flex;align-items:center;gap:12px;white-space:nowrap;border-radius:999px;padding:10px 22px 10px 10px;font-weight:500;font-size:16px;background:var(--g);color:#fff}
+.chip .ic{width:20px;height:20px}
+.chip i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffffff1a;color:var(--lime)}
+.rt .chip{background:#fff;color:#10251f;box-shadow:inset 0 0 0 1px #10251f22}
+.rt .chip i{background:var(--g);color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none;padding:0 20px;max-width:1140px;margin-inline:auto}.row{width:auto;animation:none}.row ul{flex-wrap:wrap;padding:0}.row ul[aria-hidden],.row.rt,.chip.d{display:none}}
 </style>
-<section id="skills"><div class="wrap">
+<section id="skills">
+<div class="wrap head">
+<div>
 <p class="lab">Skills</p>
 <h2>What I took home from the tour</h2>
 <p style="max-width:62ch;margin:14px 0 0">The tour connected what I learn in class to how the IT industry actually works. These are the areas I understand better now.</p>
-<div class="chips" id="chips"></div>
-</div></section>
+</div>
+<p class="count" id="skCount"></p>
+</div>
+<div class="mq" id="mq"></div>
+</section>
 
 <style>
 #reflection .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
@@ -312,8 +337,19 @@ footer a{color:var(--lime)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const SKILLS=['Data center fundamentals','Network and connectivity infrastructure','Business continuity and disaster recovery','Agile software development','Low-code web development','Professional conduct in an industry setting'];
-$('#chips').innerHTML=SKILLS.map(s=>`<span class="chip">${esc(s)}</span>`).join('');
+/* skills marquee: each row holds the full list, doubled so the loop is seamless */
+const SKILLS=[
+{n:'Data center fundamentals',i:'server'},
+{n:'Network and connectivity infrastructure',i:'network'},
+{n:'Business continuity and disaster recovery',i:'shield'},
+{n:'Agile software development',i:'cycle'},
+{n:'Low-code web development',i:'code'},
+{n:'Professional conduct in an industry setting',i:'case'}];
+$('#skCount').innerHTML=`${SKILLS.length}<small>skills gained</small>`;
+const chipList=(arr,hide)=>`<ul${hide?' aria-hidden="true"':''}>${arr.map((s,k)=>`<li class="chip${k>=SKILLS.length?' d" aria-hidden="true':''}"><i><svg class="ic"><use href="#i-${s.i}"/></svg></i>${esc(s.n)}</li>`).join('')}</ul>`;
+const rowHtml=(arr,cls,label)=>{const twice=arr.concat(arr);return `<div class="row ${cls}"${label?` aria-label="${label}"`:' aria-hidden="true"'}>${chipList(twice)}${chipList(twice,1)}</div>`};
+const order2=[3,0,4,1,5,2].map(i=>SKILLS[i]);
+$('#mq').innerHTML=rowHtml(SKILLS,'lt','Skills')+rowHtml(order2,'rt');
 
 /* photo viewer */
 let zoom=1,list=[],idx=0,back=null;const lb=$('#lb'),li=$('#lbImg'),stage=$('#stage');
