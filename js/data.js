@@ -309,7 +309,8 @@ const PROJECTS = [
       ['659ff1b', '2026-12-13', 'Skills: two-row scrolling marquee with icons'],
       ['b42a61e', '2026-12-13', 'Skills: language and tool logos in scrolling rows, tour skills below'],
       ['e334ebb', '2026-12-13', 'Add AI tools section (ChatGPT, Claude, Gemini)'],
-      ['4198137', '2026-12-13', 'Restyle portfolio with a GitHub-inspired theme']
+      ['4198137', '2026-12-13', 'Restyle portfolio with a GitHub-inspired theme'],
+      ['2445cd5', '2026-12-13', 'Rebuild as a GitHub-style portfolio journal']
     ],
     md: `# clarky
 
